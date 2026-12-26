@@ -1,0 +1,259 @@
+{
+  "site": {
+    "brandName": "Kabad Se Jugaad",
+    "foundationName": "Amar Swarup Foundation, Nagpur",
+    "regBadge": "Public Trust Reg. F-0037667(NGP)",
+    "tagline": "Turning unused household items into dignified resources for families in need.",
+    "translationNotice": "Hindi and Marathi translations are under native-speaker review (TODO(TRANSLATION-REVIEW)); English text is shown where a translation is pending."
+  },
+  "nav": {
+    "home": "Impact",
+    "fullDashboard": "Full Dashboard",
+    "howItWorks": "How It Works",
+    "initiatives": "Initiatives",
+    "about": "About",
+    "contact": "Contact",
+    "requestPickup": "Request Pickup",
+    "whatsappChannel": "WhatsApp Channel",
+    "whatsappChat": "WhatsApp Us",
+    "teamLogin": "Team Login",
+    "skipToContent": "Skip to main content",
+    "menu": "Menu",
+    "languageLabel": "Language"
+  },
+  "locales": {
+    "en": "English",
+    "hi": "हिन्दी",
+    "mr": "मराठी"
+  },
+  "dashboard": {
+    "heroEyebrow": "Verified Community Impact · Nagpur",
+    "heroTitle": "Every household item diverted from landfill helps a family thrive.",
+    "heroSubtitle": "Amar Swarup Foundation collects, repairs, and upcycles unused household goods through Kabad Se Jugaad — publishing every kilogram and beneficiary openly.",
+    "primaryCta": "Request a Free Pickup",
+    "secondaryCta": "Explore Full Impact Report",
+    "journeyLink": "See what happens to your items",
+    "mottoSteps": {
+      "trash": "Unused scrap",
+      "repair": "Repaired & upcycled",
+      "gold": "Another family's gold"
+    },
+    "lastUpdated": "Data last updated",
+    "baselineBadge": "Verified figures include Oct 2026 opening baseline + live logs",
+    "unconfiguredBanner": "Baseline Preview Mode · Showing Amar Swarup Foundation's verified Oct 2026 baseline (350+ tonnes, 4,500+ families, ~5,000 beneficiaries). Connect Supabase to stream live monthly logs.",
+    "goalTracker": {
+      "eyebrow": "Year-One Mission Tracker",
+      "title": "Growing from 5,000 to 7,500 people helped",
+      "progressLabel": "Current reach vs. year-one post-launch target",
+      "annualRateLabel": "Annual collection run-rate",
+      "annualRateValue": "60+ tonnes / year"
+    },
+    "scopePreview": {
+      "title": "What Kabad Se Jugaad Moves & Where It Goes",
+      "subtitle": "Live monthly charts appear as daily entries are logged; below is the verified operational scope across Nagpur & Gadchiroli.",
+      "categoriesLabel": "8 Accepted Material Categories",
+      "channelsLabel": "5 Direct Distribution Channels"
+    },
+    "kpi": {
+      "collectedTitle": "Material Collected",
+      "collectedUnit": "tonnes",
+      "collectedHint": "Opening baseline plus logged household collections across Nagpur.",
+      "divertedTitle": "Diverted from Landfill",
+      "divertedUnit": "tonnes",
+      "divertedHint": "Usable, repaired, upcycled, or responsibly recycled material kept out of dumps.",
+      "familiesTitle": "Participating Families",
+      "familiesUnit": "households",
+      "familiesHint": "Citizens and households contributing usable goods since COVID.",
+      "beneficiariesTitle": "People Helped",
+      "beneficiariesUnit": "beneficiaries",
+      "beneficiariesHint": "Goal: reach 7,500 beneficiaries in year one after launch."
+    },
+    "breakdown": {
+      "monthlyTitle": "Monthly Collection & Distribution",
+      "monthlySubtitle": "Logged material collected and handed over each month (kg).",
+      "categoryTitle": "Breakdown by Item Category",
+      "categorySubtitle": "Cumulative logged quantities across Kabad Se Jugaad categories.",
+      "destinationTitle": "Where Items Go (By Destination)",
+      "destinationSubtitle": "Handover reach across schools, partner NGOs, drives, and remote outreach.",
+      "toggleTable": "Show data table",
+      "toggleChart": "Show chart",
+      "emptyLive": "No live log entries recorded for this period yet. Once the team logs collections or distributions, charts update automatically.",
+      "tableHeaders": {
+        "month": "Month",
+        "category": "Category",
+        "destination": "Destination",
+        "collectedKg": "Collected (kg)",
+        "divertedKg": "Diverted (kg)",
+        "distributedKg": "Distributed (kg)",
+        "itemsCount": "Counted Items",
+        "beneficiaries": "People Helped"
+      }
+    },
+    "destinations": {
+      "individual": "Families & Individuals",
+      "partner_ngo": "Partner NGOs",
+      "school": "Schools & Students",
+      "drive": "Community Drives",
+      "remote_outreach": "Remote Outreach (Gadchiroli)"
+    },
+    "howWeCount": {
+      "title": "How we count every number",
+      "subtitle": "Transparent definitions aligned with docs/METRICS.md — zero invented equivalents.",
+      "collectedTitle": "Collected & Diverted",
+      "collectedBody": "Items are weighed or counted once upon arrival at our workshop. Repaired or upcycled goods are never re-logged as new collections.",
+      "baselineTitle": "Opening Baseline Separation",
+      "baselineBody": "Historical registers through Oct 2026 (350+ tonnes, 4,500+ families, ~5,000 beneficiaries) are stored explicitly in impact_baseline and never mixed silently with daily logs.",
+      "beneficiaryTitle": "People Helped",
+      "beneficiaryBody": "Headcounts are logged at distribution handovers to families, schools, and partner NGOs. Personal details remain private to authorised team members.",
+      "methodNote": "We do not publish unverified CO₂ or rupee-saved claims until an approved method is documented.",
+      "readFullLink": "Filter data & read full methodology"
+    },
+    "story": {
+      "eyebrow": "On the Ground · TODO(CONTENT)",
+      "title": "From unused cycles to school commutes",
+      "body": "Through the Cycle Bank and Kabad Se Jugaad workshop, donated bicycles and school essentials are repaired by local technicians and handed over to students across Nagpur and Gadchiroli.",
+      "note": "Placeholder story pending consent-verified foundation photos and field notes (TODO(CONTENT))."
+    },
+    "participation": {
+      "title": "Be part of the next tonne diverted",
+      "subtitle": "Donate usable household goods, join the WhatsApp broadcast for upcoming drives, or support Amar Swarup Foundation.",
+      "pickupCardTitle": "Donate Household Items",
+      "pickupCardBody": "Clothes, utensils, furniture, books, toys, plastic goods, and cycles.",
+      "pickupCardAction": "Schedule a Pickup",
+      "whatsappCardTitle": "Join WhatsApp Broadcast",
+      "whatsappCardBody": "Get drive dates, collection camps, and monthly impact updates on your phone.",
+      "whatsappCardAction": "Join Channel",
+      "volunteerCardTitle": "Volunteer & Drives",
+      "volunteerCardBody": "Full volunteer sign-up and event calendar launch in Phase 2 — write to us today to join our next drive.",
+      "volunteerCardAction": "Contact the Team"
+    }
+  },
+  "impactPage": {
+    "title": "Public Impact Dashboard",
+    "subtitle": "Filter logged collections and distributions by date range or category. Only verified aggregates are displayed.",
+    "filterStart": "From date",
+    "filterEnd": "To date",
+    "filterCategory": "Item category",
+    "allCategories": "All categories",
+    "applyFilters": "Apply filters",
+    "resetFilters": "Reset",
+    "filteredSummaryTitle": "Filtered Logged Totals",
+    "filteredNote": "Filters apply to live logged entries (collections & distributions). The pre-platform cumulative baseline (350+ tonnes, 4,500+ families, ~5,000 beneficiaries) is shown separately above.",
+    "downloadCsv": "Download Aggregate CSV"
+  },
+  "pickup": {
+    "title": "Request a Household Pickup",
+    "subtitle": "Share what you would like to donate and a convenient time window. Our Nagpur team will confirm by phone or WhatsApp.",
+    "whatWeAcceptTitle": "What we accept",
+    "whatWeAcceptItems": "Clean clothes & winter blankets · Utensils & kitchenware · Usable furniture · Books, school bags & toys · Plastic household goods · Bicycles · Working small appliances.",
+    "whatWeDoNotAccept": "Please do not send wet waste, medical/hazardous waste, or broken glass.",
+    "teaserTitle": "What happens to your items?",
+    "teaserSteps": "1. Home Pickup → 2. Workshop Sorting & Repair → 3. Direct Handover to Families & Schools → 4. Published on Impact Dashboard.",
+    "teaserLink": "Read the full journey",
+    "form": {
+      "donorName": "Your full name",
+      "phone": "Mobile / WhatsApp number",
+      "email": "Email address (optional, for confirmation)",
+      "area": "Neighbourhood / Area in Nagpur",
+      "areaPlaceholder": "e.g., Dharampeth, Bajaj Nagar, Sitabuldi",
+      "address": "Full pickup address & landmark",
+      "itemTypes": "Select item types to donate",
+      "preferredSlot": "Preferred pickup slot",
+      "slots": {
+        "morning_9_12": "Morning (9:00 AM – 12:00 PM)",
+        "afternoon_12_4": "Afternoon (12:00 PM – 4:00 PM)",
+        "evening_4_7": "Evening (4:00 PM – 7:00 PM)",
+        "weekend": "Weekend (Saturday / Sunday)"
+      },
+      "notes": "Approximate quantity or notes (optional)",
+      "consent": "I consent to Amar Swarup Foundation storing my contact details solely to coordinate this pickup.",
+      "submit": "Submit Pickup Request",
+      "submitting": "Submitting request...",
+      "errorGeneric": "Could not submit your request. Please check the highlighted fields and try again."
+    }
+  },
+  "thankYou": {
+    "pickupTitle": "Pickup Request Received!",
+    "pickupBody": "Thank you for contributing to Kabad Se Jugaad. Our Nagpur team will review your request and confirm your pickup slot shortly.",
+    "contactTitle": "Message Received!",
+    "contactBody": "Thank you for writing to Amar Swarup Foundation. A team coordinator will respond to you soon.",
+    "backToDashboard": "Back to Impact Dashboard",
+    "joinWhatsapp": "Join WhatsApp Broadcast"
+  },
+  "howItWorks": {
+    "eyebrow": "Kabad Se Jugaad Journey",
+    "title": "What happens after you donate?",
+    "subtitle": "Every item follows a transparent path from your home to a community that needs it. Full interactive category paths arrive in Phase 2 (TODO(CONTENT)).",
+    "stations": {
+      "s1Title": "1. Home & Pickup",
+      "s1Body": "Families submit a pickup request online or drop items at neighbourhood collection camps.",
+      "s2Title": "2. Weigh & Log",
+      "s2Body": "Our team records category, weight or count, and area directly on their phone — replacing paper registers.",
+      "s3Title": "3. Sort, Repair & Upcycle",
+      "s3Body": "Usable goods are cleaned and repaired; worn textiles and scrap are upcycled into cloth bags or routed to verified recyclers.",
+      "s4Title": "4. Handover to Need",
+      "s4Body": "Items reach economically disadvantaged families, ZP schools, Cycle Bank students, partner NGOs, and Gadchiroli outreach.",
+      "s5Title": "5. Open Impact Dashboard",
+      "s5Body": "Every logged kilogram and beneficiary count updates the public dashboard so citizens can verify the difference made."
+    },
+    "cta": "Request a Pickup Now"
+  },
+  "about": {
+    "title": "About Amar Swarup Foundation",
+    "subtitle": "A Nagpur-based public trust turning community generosity into circular impact since COVID-19.",
+    "overviewBody": "Registered under the Mumbai Public Trusts Act, 1950 (Reg. No. F-0037667(NGP), dated 1 August 2023), Amar Swarup Foundation began during COVID-19 to ensure essential household goods reached vulnerable families. Through its flagship initiative Kabad Se Jugaad, more than 4,500 families have contributed over 350 tonnes of material, helping around 5,000 beneficiaries.",
+    "supportersTitle": "Community & Institutional Supporters",
+    "supportersBody": "Our work is powered by Nagpur citizens, student volunteers, partner NGOs, and institutional supporters including TCS, Mahindra, and Nagpur Municipal Corporation (NMC).",
+    "detailsTitle": "Trust Registration Details",
+    "details": {
+      "nameLabel": "Registered Name",
+      "nameValue": "Amar Swarup Foundation Nagpur",
+      "actLabel": "Registration",
+      "actValue": "Public Trust under the Mumbai Public Trusts Act, 1950",
+      "numberLabel": "Registration Number",
+      "numberValue": "F-0037667(NGP), dated 1 August 2023",
+      "contactLabel": "Official Contact",
+      "contactValue": "amarswarupfoundation.org@gmail.com · +91 92263 64553"
+    }
+  },
+  "initiatives": {
+    "title": "Our Initiatives",
+    "subtitle": "Beyond Kabad Se Jugaad, Amar Swarup Foundation runs seasonal and year-round community programmes across Nagpur and Gadchiroli.",
+    "readMore": "View initiative",
+    "requestHelpNote": "Need support or want to contribute items for this initiative?"
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "Reach the Amar Swarup Foundation team in Nagpur for pickups, volunteering, school/NGO requests, or CSR partnerships.",
+    "directTitle": "Direct Contact",
+    "emailLabel": "Email",
+    "phoneLabel": "Phone / WhatsApp",
+    "locationLabel": "City",
+    "locationValue": "Nagpur, Maharashtra",
+    "form": {
+      "name": "Your name",
+      "email": "Email (optional)",
+      "phone": "Phone number (optional)",
+      "subject": "Subject",
+      "message": "Your message",
+      "consent": "I consent to Amar Swarup Foundation storing these details to reply to my enquiry.",
+      "submit": "Send Message",
+      "submitting": "Sending..."
+    }
+  },
+  "policies": {
+    "reviewBanner": "TODO(LEGAL-REVIEW): Draft policy prepared for Phase 1 launch and Razorpay readiness. Pending legal review by Amar Swarup Foundation.",
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Use",
+    "refundTitle": "Refund & Cancellation Policy"
+  },
+  "footer": {
+    "trustLine": "Amar Swarup Foundation, Nagpur · Reg. F-0037667(NGP)",
+    "quickLinks": "Explore",
+    "policies": "Policies & Governance",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "refund": "Refund & Cancellation",
+    "admin": "Team Portal"
+  }
+}

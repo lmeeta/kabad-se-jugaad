@@ -1,0 +1,259 @@
+{
+  "site": {
+    "brandName": "",
+    "foundationName": "",
+    "regBadge": "",
+    "tagline": "",
+    "translationNotice": "TODO(TRANSLATION-REVIEW): मराठी भाषांतर तपासणी प्रगतीपथावर आहे; उर्वरित मजकूर इंग्रजीमध्ये दाखवला जात आहे."
+  },
+  "nav": {
+    "home": "",
+    "fullDashboard": "",
+    "howItWorks": "",
+    "initiatives": "",
+    "about": "",
+    "contact": "",
+    "requestPickup": "",
+    "whatsappChannel": "",
+    "whatsappChat": "",
+    "teamLogin": "",
+    "skipToContent": "",
+    "menu": "",
+    "languageLabel": "भाषा"
+  },
+  "locales": {
+    "en": "English",
+    "hi": "हिन्दी",
+    "mr": "मराठी"
+  },
+  "dashboard": {
+    "heroEyebrow": "",
+    "heroTitle": "",
+    "heroSubtitle": "",
+    "primaryCta": "",
+    "secondaryCta": "",
+    "journeyLink": "",
+    "mottoSteps": {
+      "trash": "",
+      "repair": "",
+      "gold": ""
+    },
+    "lastUpdated": "",
+    "baselineBadge": "",
+    "unconfiguredBanner": "",
+    "goalTracker": {
+      "eyebrow": "",
+      "title": "",
+      "progressLabel": "",
+      "annualRateLabel": "",
+      "annualRateValue": ""
+    },
+    "scopePreview": {
+      "title": "",
+      "subtitle": "",
+      "categoriesLabel": "",
+      "channelsLabel": ""
+    },
+    "kpi": {
+      "collectedTitle": "",
+      "collectedUnit": "",
+      "collectedHint": "",
+      "divertedTitle": "",
+      "divertedUnit": "",
+      "divertedHint": "",
+      "familiesTitle": "",
+      "familiesUnit": "",
+      "familiesHint": "",
+      "beneficiariesTitle": "",
+      "beneficiariesUnit": "",
+      "beneficiariesHint": ""
+    },
+    "breakdown": {
+      "monthlyTitle": "",
+      "monthlySubtitle": "",
+      "categoryTitle": "",
+      "categorySubtitle": "",
+      "destinationTitle": "",
+      "destinationSubtitle": "",
+      "toggleTable": "",
+      "toggleChart": "",
+      "emptyLive": "",
+      "tableHeaders": {
+        "month": "",
+        "category": "",
+        "destination": "",
+        "collectedKg": "",
+        "divertedKg": "",
+        "distributedKg": "",
+        "itemsCount": "",
+        "beneficiaries": ""
+      }
+    },
+    "destinations": {
+      "individual": "",
+      "partner_ngo": "",
+      "school": "",
+      "drive": "",
+      "remote_outreach": ""
+    },
+    "howWeCount": {
+      "title": "",
+      "subtitle": "",
+      "collectedTitle": "",
+      "collectedBody": "",
+      "baselineTitle": "",
+      "baselineBody": "",
+      "beneficiaryTitle": "",
+      "beneficiaryBody": "",
+      "methodNote": "",
+      "readFullLink": ""
+    },
+    "story": {
+      "eyebrow": "",
+      "title": "",
+      "body": "",
+      "note": ""
+    },
+    "participation": {
+      "title": "",
+      "subtitle": "",
+      "pickupCardTitle": "",
+      "pickupCardBody": "",
+      "pickupCardAction": "",
+      "whatsappCardTitle": "",
+      "whatsappCardBody": "",
+      "whatsappCardAction": "",
+      "volunteerCardTitle": "",
+      "volunteerCardBody": "",
+      "volunteerCardAction": ""
+    }
+  },
+  "impactPage": {
+    "title": "",
+    "subtitle": "",
+    "filterStart": "",
+    "filterEnd": "",
+    "filterCategory": "",
+    "allCategories": "",
+    "applyFilters": "",
+    "resetFilters": "",
+    "filteredSummaryTitle": "",
+    "filteredNote": "",
+    "downloadCsv": ""
+  },
+  "pickup": {
+    "title": "",
+    "subtitle": "",
+    "whatWeAcceptTitle": "",
+    "whatWeAcceptItems": "",
+    "whatWeDoNotAccept": "",
+    "teaserTitle": "",
+    "teaserSteps": "",
+    "teaserLink": "",
+    "form": {
+      "donorName": "",
+      "phone": "",
+      "email": "",
+      "area": "",
+      "areaPlaceholder": "",
+      "address": "",
+      "itemTypes": "",
+      "preferredSlot": "",
+      "slots": {
+        "morning_9_12": "",
+        "afternoon_12_4": "",
+        "evening_4_7": "",
+        "weekend": ""
+      },
+      "notes": "",
+      "consent": "",
+      "submit": "",
+      "submitting": "",
+      "errorGeneric": ""
+    }
+  },
+  "thankYou": {
+    "pickupTitle": "",
+    "pickupBody": "",
+    "contactTitle": "",
+    "contactBody": "",
+    "backToDashboard": "",
+    "joinWhatsapp": ""
+  },
+  "howItWorks": {
+    "eyebrow": "",
+    "title": "",
+    "subtitle": "",
+    "stations": {
+      "s1Title": "",
+      "s1Body": "",
+      "s2Title": "",
+      "s2Body": "",
+      "s3Title": "",
+      "s3Body": "",
+      "s4Title": "",
+      "s4Body": "",
+      "s5Title": "",
+      "s5Body": ""
+    },
+    "cta": ""
+  },
+  "about": {
+    "title": "",
+    "subtitle": "",
+    "overviewBody": "",
+    "supportersTitle": "",
+    "supportersBody": "",
+    "detailsTitle": "",
+    "details": {
+      "nameLabel": "",
+      "nameValue": "",
+      "actLabel": "",
+      "actValue": "",
+      "numberLabel": "",
+      "numberValue": "",
+      "contactLabel": "",
+      "contactValue": ""
+    }
+  },
+  "initiatives": {
+    "title": "",
+    "subtitle": "",
+    "readMore": "",
+    "requestHelpNote": ""
+  },
+  "contact": {
+    "title": "",
+    "subtitle": "",
+    "directTitle": "",
+    "emailLabel": "",
+    "phoneLabel": "",
+    "locationLabel": "",
+    "locationValue": "",
+    "form": {
+      "name": "",
+      "email": "",
+      "phone": "",
+      "subject": "",
+      "message": "",
+      "consent": "",
+      "submit": "",
+      "submitting": ""
+    }
+  },
+  "policies": {
+    "reviewBanner": "",
+    "privacyTitle": "",
+    "termsTitle": "",
+    "refundTitle": ""
+  },
+  "footer": {
+    "trustLine": "",
+    "quickLinks": "",
+    "policies": "",
+    "privacy": "",
+    "terms": "",
+    "refund": "",
+    "admin": ""
+  }
+}

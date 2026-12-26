@@ -1,0 +1,6 @@
+.next
+.next-dev
+node_modules
+supabase/database.types.ts
+public
+.agents

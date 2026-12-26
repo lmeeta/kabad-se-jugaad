@@ -1,0 +1,411 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: 255 253 247;
+  --color-surface: 255 245 215;
+  --color-footer: 18 52 59;
+  --color-ink: 18 52 59;
+  --color-muted: 82 75 91;
+  --color-card: 255 255 255;
+  --color-road: 45 84 94;
+  --color-gold: 254 179 0;
+  --color-pink: 208 56 75;
+  --color-teal: 45 84 94;
+  --color-sand: 225 179 130;
+  --color-sand-shadow: 200 150 102;
+  --color-coral: 255 94 108;
+  --color-blush: 249 197 189;
+  --color-grass: 155 196 0;
+  --color-dusk: 128 118 163;
+  --color-stone: 124 103 127;
+  --color-line: 225 196 160;
+  --color-success: 22 128 61;
+  --color-warning: 180 83 9;
+  --color-danger: 208 56 75;
+  --hero-start: 255 245 215;
+  --hero-mid: 252 232 204;
+  --hero-end: 249 197 189;
+  --glass-border: 225 179 130 / 0.48;
+  --glass-specular: 255 255 255 / 0.85;
+  --glass-card-alpha: 0.72;
+  --glass-surface-alpha: 0.62;
+  --glass-btn-alpha: 0.62;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: 18 52 59;
+    --color-surface: 27 68 77;
+    --color-footer: 12 37 43;
+    --color-ink: 255 245 215;
+    --color-muted: 225 211 196;
+    --color-card: 23 60 68;
+    --color-road: 12 37 43;
+    --color-gold: 254 179 0;
+    --color-pink: 255 142 152;
+    --color-teal: 168 212 110;
+    --color-sand: 225 179 130;
+    --color-sand-shadow: 200 150 102;
+    --color-coral: 255 94 108;
+    --color-blush: 249 197 189;
+    --color-grass: 155 196 0;
+    --color-dusk: 168 158 202;
+    --color-stone: 184 166 188;
+    --color-line: 67 109 118;
+    --color-success: 155 196 0;
+    --color-warning: 254 179 0;
+    --color-danger: 255 130 140;
+    --hero-start: 18 52 59;
+    --hero-mid: 30 69 78;
+    --hero-end: 45 84 94;
+    --glass-border: 255 255 255 / 0.18;
+    --glass-specular: 255 255 255 / 0.2;
+    --glass-card-alpha: 0.62;
+    --glass-surface-alpha: 0.58;
+    --glass-btn-alpha: 0.58;
+  }
+}
+
+html {
+  font-size: 16px;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background-color: rgb(var(--color-bg));
+  color: rgb(var(--color-ink));
+  font-family: "Hind", system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Baloo 2 Variable", system-ui, sans-serif;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.hero-backdrop {
+  position: relative;
+  overflow: hidden;
+  background-color: rgb(var(--hero-start));
+  background-image:
+    radial-gradient(ellipse 60% 55% at 84% 38%, rgb(var(--color-grass) / 0.14), transparent 72%),
+    radial-gradient(ellipse 48% 45% at 14% 22%, rgb(var(--color-dusk) / 0.12), transparent 68%),
+    linear-gradient(
+      115deg,
+      rgb(var(--hero-start)) 0%,
+      rgb(var(--hero-start)) 45%,
+      rgb(var(--hero-mid)) 72%,
+      rgb(var(--hero-end) / 0.55) 100%
+    );
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+/* Frosted glassmorphism surfaces & buttons */
+.glass-card {
+  background-color: rgb(var(--color-card) / var(--glass-card-alpha));
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-color: rgb(var(--glass-border));
+  box-shadow:
+    0 10px 32px -10px rgb(var(--color-ink) / 0.11),
+    inset 0 1px 0 0 rgb(var(--glass-specular));
+}
+
+.glass-surface {
+  background-color: rgb(var(--color-surface) / var(--glass-surface-alpha));
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-color: rgb(var(--glass-border));
+  box-shadow:
+    0 10px 32px -10px rgb(var(--color-ink) / 0.1),
+    inset 0 1px 0 0 rgb(var(--glass-specular));
+}
+
+.glass-btn {
+  background-color: rgb(var(--color-card) / var(--glass-btn-alpha));
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-color: rgb(var(--glass-border));
+  box-shadow:
+    0 6px 20px -6px rgb(var(--color-ink) / 0.12),
+    inset 0 1px 0 0 rgb(var(--glass-specular));
+}
+
+.glass-btn:hover {
+  background-color: rgb(var(--color-card) / 0.78);
+}
+
+.glass-btn-pink {
+  background-color: rgb(var(--color-pink) / 0.78);
+  backdrop-filter: blur(14px) saturate(1.45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.45);
+  border: 1.5px solid rgb(255 255 255 / 0.48);
+  box-shadow:
+    0 10px 26px -6px rgb(var(--color-pink) / 0.4),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.52);
+}
+
+.glass-btn-pink:hover {
+  background-color: rgb(var(--color-pink) / 0.9);
+}
+
+.glass-btn-grass {
+  background-color: rgb(var(--color-grass) / 0.65);
+  backdrop-filter: blur(14px) saturate(1.45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.45);
+  border: 1.5px solid rgb(var(--glass-specular));
+  box-shadow:
+    0 10px 26px -6px rgb(var(--color-grass) / 0.34),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.72);
+}
+
+.glass-btn-grass:hover {
+  background-color: rgb(var(--color-grass) / 0.8);
+}
+
+.glass-btn-gold {
+  background-color: rgb(var(--color-gold) / 0.7);
+  backdrop-filter: blur(14px) saturate(1.45);
+  -webkit-backdrop-filter: blur(14px) saturate(1.45);
+  border: 1.5px solid rgb(var(--glass-specular));
+  box-shadow:
+    0 10px 26px -6px rgb(var(--color-gold) / 0.34),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.76);
+}
+
+.glass-btn-gold:hover {
+  background-color: rgb(var(--color-gold) / 0.86);
+}
+
+:focus-visible {
+  outline: 3px solid rgb(var(--color-pink));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  @keyframes heroFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes driftOrbA {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(28px, -18px, 0) scale(1.08);
+    }
+  }
+
+  @keyframes driftOrbB {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-24px, 20px, 0) scale(1.06);
+    }
+  }
+
+  @keyframes roadDashFlow {
+    from {
+      stroke-dashoffset: 48;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes pulseBeacon {
+    0%,
+    100% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 0.95;
+    }
+  }
+
+  @keyframes stageContentIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes softPing {
+    0% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    75%,
+    100% {
+      transform: scale(2.1);
+      opacity: 0;
+    }
+  }
+
+  .hero-enter {
+    animation: heroFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-enter-delay-1 {
+    animation: heroFadeUp 580ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+  }
+
+  .hero-enter-delay-2 {
+    animation: heroFadeUp 640ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  }
+
+  .hero-orb-a {
+    animation: driftOrbA 14s ease-in-out infinite;
+  }
+
+  .hero-orb-b {
+    animation: driftOrbB 17s ease-in-out infinite;
+  }
+
+  .road-dashes-flow {
+    animation: roadDashFlow 1.4s linear infinite;
+  }
+
+  .beacon-pulse {
+    animation: pulseBeacon 2.1s ease-in-out infinite;
+  }
+
+  .stage-content-enter {
+    animation: stageContentIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .live-dot-ping {
+    animation: softPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .loop-paused .road-dashes-flow,
+  .loop-paused .beacon-pulse {
+    animation-play-state: paused;
+  }
+
+  .motion-lift {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms ease,
+      background-color 180ms ease;
+  }
+
+  .motion-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px -12px rgb(var(--color-ink) / 0.16);
+  }
+
+  .card-interactive {
+    transition:
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease;
+  }
+
+  .card-interactive:hover {
+    transform: translateY(-5px);
+    border-color: rgb(var(--color-pink) / 0.45);
+    box-shadow: 0 20px 42px -12px rgb(var(--color-ink) / 0.16);
+  }
+
+  .icon-spring {
+    transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .group:hover .icon-spring {
+    transform: scale(1.12) rotate(-4deg);
+  }
+
+  .arrow-slide {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .arrow-slide {
+    transform: translateX(5px);
+  }
+
+  .nav-cta-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-cta-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-110%) skewX(-20deg);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 100%
+    );
+    transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .nav-cta-sheen:hover::after {
+    transform: translateX(120%) skewX(-20deg);
+  }
+
+  /* Scroll-triggered entrance controlled via IntersectionObserver (.reveal-ready) */
+  .reveal-ready .reveal-section {
+    opacity: 0.12;
+    transform: translateY(24px) scale(0.985);
+    transition:
+      opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-ready .reveal-section[data-revealed="true"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .reveal-ready .reveal-stagger-1 {
+    transition-delay: 60ms;
+  }
+
+  .reveal-ready .reveal-stagger-2 {
+    transition-delay: 140ms;
+  }
+
+  .reveal-ready .reveal-stagger-3 {
+    transition-delay: 220ms;
+  }
+
+  .reveal-ready .reveal-stagger-4 {
+    transition-delay: 300ms;
+  }
+}
