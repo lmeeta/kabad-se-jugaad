@@ -13,6 +13,7 @@ export const collectionInputSchema = z
     divertedKg: z.number().min(0, "Diverted weight cannot be negative.").max(50000),
     donorFamilyCount: z.number().int().min(0).max(5000).default(1),
     pickupRequestId: z.string().uuid().nullable().optional(),
+    eventId: z.string().uuid().nullable().optional(),
     notes: z.string().trim().max(500).optional(),
   })
   .superRefine((val, ctx) => {

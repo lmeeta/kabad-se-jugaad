@@ -13,7 +13,22 @@ export default async function ThankYouPage({
   const { locale } = await params;
   const { type } = await searchParams;
   const t = await getTranslations({ locale, namespace: "thankYou" });
-  const isContact = type === "contact";
+  const title =
+    type === "contact"
+      ? t("contactTitle")
+      : type === "volunteer"
+        ? t("volunteerTitle")
+        : type === "event"
+          ? t("eventTitle")
+          : t("pickupTitle");
+  const body =
+    type === "contact"
+      ? t("contactBody")
+      : type === "volunteer"
+        ? t("volunteerBody")
+        : type === "event"
+          ? t("eventBody")
+          : t("pickupBody");
   const whatsappChannel = process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL;
 
   return (
@@ -22,12 +37,8 @@ export default async function ThankYouPage({
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/25 text-ink">
           <CheckCircle2 className="h-8 w-8 text-pink" aria-hidden="true" />
         </span>
-        <h1 className="mt-4 font-display text-3xl font-extrabold text-ink">
-          {isContact ? t("contactTitle") : t("pickupTitle")}
-        </h1>
-        <p className="mt-3 text-base text-muted">
-          {isContact ? t("contactBody") : t("pickupBody")}
-        </p>
+        <h1 className="mt-4 font-display text-3xl font-extrabold text-ink">{title}</h1>
+        <p className="mt-3 text-base text-muted">{body}</p>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <Link

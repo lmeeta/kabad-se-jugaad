@@ -167,7 +167,7 @@ export function CircularLoopArt() {
           strokeWidth="48"
         />
 
-        {/* Continuously flowing Sleuthe Yellow road center dashes */}
+        {/* Static Sleuthe Yellow road center dashes */}
         <circle
           cx={CENTER_X}
           cy={CENTER_Y}
@@ -176,7 +176,6 @@ export function CircularLoopArt() {
           stroke="rgb(254, 179, 0)"
           strokeWidth="4"
           strokeDasharray="18 14"
-          className="road-dashes-flow"
         />
 
         {/* Directional road arrows strictly inside the circular lane */}

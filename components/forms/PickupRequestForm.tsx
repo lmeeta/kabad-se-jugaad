@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 
+import { TurnstileField } from "@/components/forms/TurnstileField";
 import { useRouter } from "@/lib/i18n/routing";
 import { PREFERRED_SLOTS } from "@/lib/validators/pickup";
 
@@ -13,6 +14,7 @@ type CategoryOption = {
 
 type PickupRequestFormProps = {
   categories: CategoryOption[];
+  initialCategory?: string;
 };
 
 type ApiErrorResponse = {
@@ -20,7 +22,7 @@ type ApiErrorResponse = {
   fieldErrors?: Record<string, string[] | undefined>;
 };
 
-export function PickupRequestForm({ categories }: PickupRequestFormProps) {
+export function PickupRequestForm({ categories, initialCategory }: PickupRequestFormProps) {
   const t = useTranslations("pickup.form");
   const router = useRouter();
 
@@ -29,12 +31,16 @@ export function PickupRequestForm({ categories }: PickupRequestFormProps) {
   const [email, setEmail] = useState("");
   const [area, setArea] = useState("");
   const [address, setAddress] = useState("");
-  const [selectedItems, setSelectedItems] = useState<string[]>([]);
+  const [selectedItems, setSelectedItems] = useState<string[]>(
+    initialCategory ? [initialCategory] : [],
+  );
   const [preferredSlot, setPreferredSlot] =
     useState<(typeof PREFERRED_SLOTS)[number]>("morning_9_12");
   const [notes, setNotes] = useState("");
   const [hasConsent, setHasConsent] = useState(false);
   const [website, setWebsite] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[] | undefined>>({});
@@ -70,6 +76,7 @@ export function PickupRequestForm({ categories }: PickupRequestFormProps) {
           notes,
           hasConsent,
           website,
+          turnstileToken,
         }),
       });
 
@@ -77,6 +84,7 @@ export function PickupRequestForm({ categories }: PickupRequestFormProps) {
         const data = (await response.json()) as ApiErrorResponse;
         setFormError(data.error ?? t("errorGeneric"));
         setFieldErrors(data.fieldErrors ?? {});
+        setTurnstileResetKey((prev) => prev + 1);
         setSubmitting(false);
         return;
       }
@@ -315,6 +323,8 @@ export function PickupRequestForm({ categories }: PickupRequestFormProps) {
       {fieldErrors.hasConsent?.[0] ? (
         <p className="text-xs font-semibold text-danger">{fieldErrors.hasConsent[0]}</p>
       ) : null}
+
+      <TurnstileField onTokenChange={setTurnstileToken} resetKey={turnstileResetKey} />
 
       <button
         type="submit"

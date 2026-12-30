@@ -7,12 +7,18 @@
     "translationNotice": "Hindi and Marathi translations are under native-speaker review (TODO(TRANSLATION-REVIEW)); English text is shown where a translation is pending."
   },
   "nav": {
-    "home": "Impact",
-    "fullDashboard": "Full Dashboard",
+    "home": "Home",
+    "fullDashboard": "Impact",
     "howItWorks": "How It Works",
     "initiatives": "Initiatives",
     "about": "About",
     "contact": "Contact",
+    "community": "Community",
+    "events": "Events & Drives",
+    "gallery": "Upcycled Gallery",
+    "volunteer": "Volunteer",
+    "stories": "Impact Stories",
+    "reports": "Monthly Reports",
     "requestPickup": "Request Pickup",
     "whatsappChannel": "WhatsApp Channel",
     "whatsappChat": "WhatsApp Us",
@@ -124,8 +130,24 @@
       "whatsappCardBody": "Get drive dates, collection camps, and monthly impact updates on your phone.",
       "whatsappCardAction": "Join Channel",
       "volunteerCardTitle": "Volunteer & Drives",
-      "volunteerCardBody": "Full volunteer sign-up and event calendar launch in Phase 2 — write to us today to join our next drive.",
-      "volunteerCardAction": "Contact the Team"
+      "volunteerCardBody": "Join sorting workshops, weekend drives, Cycle Bank repairs, or student outreach across Nagpur.",
+      "volunteerCardAction": "Become a Volunteer"
+    },
+    "exploreLiveCta": "Explore Live Impact Dashboard",
+    "previewLedger": {
+      "eyebrow": "Transparent Impact Ledger",
+      "title": "Verified Numbers Across Nagpur",
+      "analyticsBadge": "Interactive Analytics & Open Reports",
+      "analyticsTitle": "Inspect monthly logs, material categories & community destinations",
+      "analyticsBody": "Filter collections and distributions by date range or item category, inspect our FY goal tracker and verification methodology, or export aggregate CSV reports from the dedicated Impact Dashboard.",
+      "featureFiltersTitle": "Date & Category Filter",
+      "featureFiltersBody": "Slice live logs by item type",
+      "featureTrendsTitle": "Monthly Breakdowns",
+      "featureTrendsBody": "Trends, goals & recipients",
+      "featureCsvTitle": "CSV & Methodology",
+      "featureCsvBody": "Download open aggregates",
+      "baselineSummary": "Showing Oct 2026 verified baseline · Live logs sync on Supabase",
+      "cycleBankLink": "Cycle Bank"
     }
   },
   "impactPage": {
@@ -177,6 +199,10 @@
     "pickupBody": "Thank you for contributing to Kabad Se Jugaad. Our Nagpur team will review your request and confirm your pickup slot shortly.",
     "contactTitle": "Message Received!",
     "contactBody": "Thank you for writing to Amar Swarup Foundation. A team coordinator will respond to you soon.",
+    "volunteerTitle": "Welcome to the Volunteer Team!",
+    "volunteerBody": "Thank you for signing up with Amar Swarup Foundation. Join our WhatsApp broadcast below for upcoming drive dates and workshop schedules.",
+    "eventTitle": "RSVP Confirmed!",
+    "eventBody": "Your spot for the Kabad Se Jugaad drive is noted. Our coordinator will share arrival details on WhatsApp or phone if needed.",
     "backToDashboard": "Back to Impact Dashboard",
     "joinWhatsapp": "Join WhatsApp Broadcast"
   },
@@ -196,7 +222,13 @@
       "s5Title": "5. Open Impact Dashboard",
       "s5Body": "Every logged kilogram and beneficiary count updates the public dashboard so citizens can verify the difference made."
     },
-    "cta": "Request a Pickup Now"
+    "cta": "Request a Pickup Now",
+    "scrollCue": "Scroll to follow each stage",
+    "exploreJourneyCta": "Explore Visual Journey",
+    "seeFullStep": "See full step",
+    "stationLabel": "Station",
+    "stepLabel": "STEP",
+    "ctaBannerTitle": "Ready to put unused items back to work?"
   },
   "about": {
     "title": "About Amar Swarup Foundation",
@@ -204,6 +236,7 @@
     "overviewBody": "Registered under the Mumbai Public Trusts Act, 1950 (Reg. No. F-0037667(NGP), dated 1 August 2023), Amar Swarup Foundation began during COVID-19 to ensure essential household goods reached vulnerable families. Through its flagship initiative Kabad Se Jugaad, more than 4,500 families have contributed over 350 tonnes of material, helping around 5,000 beneficiaries.",
     "supportersTitle": "Community & Institutional Supporters",
     "supportersBody": "Our work is powered by Nagpur citizens, student volunteers, partner NGOs, and institutional supporters including TCS, Mahindra, and Nagpur Municipal Corporation (NMC).",
+    "readMoreLink": "Read About Us",
     "detailsTitle": "Trust Registration Details",
     "details": {
       "nameLabel": "Registered Name",
@@ -217,8 +250,10 @@
     }
   },
   "initiatives": {
+    "eyebrow": "Amar Swarup Foundation Programmes",
     "title": "Our Initiatives",
     "subtitle": "Beyond Kabad Se Jugaad, Amar Swarup Foundation runs seasonal and year-round community programmes across Nagpur and Gadchiroli.",
+    "allLink": "All Initiatives",
     "readMore": "View initiative",
     "requestHelpNote": "Need support or want to contribute items for this initiative?"
   },
@@ -255,5 +290,79 @@
     "terms": "Terms of Use",
     "refund": "Refund & Cancellation",
     "admin": "Team Portal"
+  },
+  "volunteerPage": {
+    "eyebrow": "Join Kabad Se Jugaad",
+    "title": "Volunteer with Us",
+    "subtitle": "Help sort donations, coordinate neighbourhood drives, support Cycle Bank repairs, or amplify outreach across Nagpur.",
+    "form": {
+      "fullName": "Your full name",
+      "phone": "Mobile / WhatsApp number",
+      "email": "Email address (optional)",
+      "skills": "How would you like to help? (e.g., Sorting, Driving, Teaching, Design)",
+      "availability": "When are you available? (e.g., Weekends, Evenings, Diwali Drive)",
+      "affiliation": "College / Company / Group (optional)",
+      "heardAbout": "How did you hear about us?",
+      "heardOptions": {
+        "whatsapp": "WhatsApp Broadcast / Group",
+        "instagram": "Instagram / Social Media",
+        "friend_family": "Friend or Family",
+        "college_company": "College / Corporate Drive (NSS, CSR)",
+        "news_print": "Newspaper / Local Article",
+        "walk_in": "Neighbourhood Collection Camp",
+        "other": "Other"
+      },
+      "notes": "Any additional notes (optional)",
+      "consent": "I consent to Amar Swarup Foundation storing my contact details solely to coordinate volunteer activities.",
+      "submit": "Submit Volunteer Sign-Up",
+      "submitting": "Submitting..."
+    }
+  },
+  "eventsPage": {
+    "eyebrow": "Community Drives & Camps",
+    "title": "Events Calendar",
+    "subtitle": "Join upcoming collection drives and seasonal outreach camps across Nagpur, or explore past community milestones.",
+    "upcomingTitle": "Upcoming Drives & Camps",
+    "pastTitle": "Past Drives & Highlights",
+    "emptyUpcoming": "No upcoming events are published yet. Join our WhatsApp channel or volunteer list to get instant drive alerts.",
+    "viewDetails": "View Details & RSVP",
+    "rsvpTitle": "Register for this Drive",
+    "rsvpSubtitle": "Reserve your spot or volunteer slot. No login required.",
+    "impactNote": "Logged aggregate impact at this event",
+    "form": {
+      "attendeeName": "Your name",
+      "phone": "Mobile / WhatsApp number",
+      "email": "Email (optional)",
+      "guestsCount": "People attending (including you)",
+      "notes": "Notes or items you plan to bring (optional)",
+      "consent": "I consent to Amar Swarup Foundation using these details to share updates about this event.",
+      "submit": "Confirm RSVP",
+      "submitting": "Registering..."
+    }
+  },
+  "galleryPage": {
+    "eyebrow": "From Scrap to Utility",
+    "title": "Upcycled Creations Gallery",
+    "subtitle": "Explore cloth bags, repaired bicycles, refurbished classroom furniture, and creative reuse crafted by our Nagpur workshop.",
+    "allCategories": "All Categories",
+    "empty": "No upcycled creations are published yet. Our workshop team adds photo stories and how-to guides from the Team Portal.",
+    "howtoTitle": "How We Made This",
+    "closeModal": "Close preview"
+  },
+  "storiesPage": {
+    "eyebrow": "Voices & Outcomes",
+    "title": "Community Impact Stories",
+    "subtitle": "Consent-verified stories showing how everyday household generosity helps Nagpur and Gadchiroli communities thrive.",
+    "empty": "No consent-verified stories are published yet. Check back soon or explore live verified figures on the Impact Dashboard."
+  },
+  "reportsPage": {
+    "eyebrow": "Open Monthly Governance",
+    "title": "Downloadable Monthly Reports",
+    "subtitle": "Every monthly report is built strictly from aggregate figures with zero personal data. Finalised months lock their verified snapshot permanently.",
+    "finalisedBadge": "Finalised Snapshot",
+    "openBadge": "Open Live Aggregate",
+    "downloadCsv": "Download CSV",
+    "printPdf": "Print / Save PDF",
+    "empty": "Monthly breakdowns appear here as logged data accumulates on the dashboard."
   }
 }

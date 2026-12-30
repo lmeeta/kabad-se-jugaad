@@ -19,6 +19,7 @@ export const distributionInputSchema = z
     itemCount: z.number().int().positive("Count must be at least 1.").max(50000).nullable(),
     beneficiariesCount: z.number().int().min(0, "Beneficiaries cannot be negative.").max(50000),
     eventLabel: z.string().trim().max(120).optional(),
+    eventId: z.string().uuid().nullable().optional(),
     recipientContact: z.string().trim().max(160).optional(),
     notes: z.string().trim().max(500).optional(),
   })

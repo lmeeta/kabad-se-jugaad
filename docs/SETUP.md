@@ -19,6 +19,7 @@ This guide explains how to set up and deploy the **Kabad Se Jugaad** platform on
 3. Run the database migrations in Supabase SQL Editor (in order):
    - `supabase/migrations/202612150001_phase1_core.sql`
    - `supabase/migrations/202612150002_impact_views.sql`
+   - `supabase/migrations/202612300001_phase2_participation.sql`
 4. Optional (for local demo preview only — **never run demo rows in production**):
    - Run `supabase/seed.sql` in SQL Editor.
    - To load only categories and the approved opening baseline without demo rows, run only the `item_categories` and `impact_baseline` sections of `supabase/seed.sql`.
@@ -52,6 +53,9 @@ This guide explains how to set up and deploy the **Kabad Se Jugaad** platform on
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`   | Public          | Cloudflare Turnstile site key (optional)                     |
 | `NEXT_PUBLIC_WHATSAPP_CHANNEL_URL` | Public          | Official WhatsApp broadcast channel URL                      |
 | `NEXT_PUBLIC_WHATSAPP_CHAT_URL`    | Public          | Official WhatsApp chat/wa.me link                            |
+| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`     | Public          | Cookie-free Plausible analytics domain (optional)            |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID`     | Public          | Cookie-free Umami website ID (optional)                      |
+| `NEXT_PUBLIC_UMAMI_SRC`            | Public          | Custom Umami script URL (optional)                           |
 | `CRON_SECRET`                      | **Server only** | Bearer token for `/api/cron/backup`                          |
 
 ## 5. Quality Checks Before Deploy

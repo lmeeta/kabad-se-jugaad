@@ -8,6 +8,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { PrivacyAnalytics } from "@/components/ui/PrivacyAnalytics";
+
 export const metadata: Metadata = {
   title: {
     default: "Kabad Se Jugaad · Amar Swarup Foundation, Nagpur",
@@ -20,7 +22,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-bg text-ink antialiased">{children}</body>
+      <body className="min-h-screen bg-bg text-ink antialiased">
+        {children}
+        <PrivacyAnalytics />
+      </body>
     </html>
   );
 }

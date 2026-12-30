@@ -17,9 +17,10 @@ export default async function AdminCollectionsPage({
 
   let categories: CategoryChoice[] = [];
   let initialRows: CollectionRowItem[] = [];
+  let events: { id: string; titleEn: string }[] = [];
 
   if (supabase) {
-    const [catRes, collRes] = await Promise.all([
+    const [catRes, collRes, eventsRes] = await Promise.all([
       supabase
         .from("item_categories")
         .select("slug, name_en, default_unit")
@@ -28,11 +29,16 @@ export default async function AdminCollectionsPage({
       supabase
         .from("collections")
         .select(
-          "id, occurred_on, area, category_slug, unit, weight_kg, item_count, diverted_kg, donor_family_count, source, notes",
+          "id, occurred_on, area, category_slug, unit, weight_kg, item_count, diverted_kg, donor_family_count, event_id, source, notes",
         )
         .order("occurred_on", { ascending: false })
         .order("created_at", { ascending: false })
         .limit(40),
+      supabase
+        .from("events")
+        .select("id, title_en")
+        .order("starts_at", { ascending: false })
+        .limit(30),
     ]);
 
     categories = (catRes.data ?? []).map((c) => ({
@@ -40,6 +46,8 @@ export default async function AdminCollectionsPage({
       nameEn: c.name_en,
       defaultUnit: c.default_unit,
     }));
+
+    events = (eventsRes.data ?? []).map((e) => ({ id: e.id, titleEn: e.title_en }));
 
     initialRows = (collRes.data ?? []).map((r) => ({
       id: r.id,
@@ -51,6 +59,7 @@ export default async function AdminCollectionsPage({
       itemCount: r.item_count,
       divertedKg: r.diverted_kg,
       donorFamilyCount: r.donor_family_count,
+      eventId: r.event_id,
       source: r.source,
       notes: r.notes,
     }));
@@ -68,6 +77,7 @@ export default async function AdminCollectionsPage({
       <CollectionLogClient
         categories={categories}
         initialRows={initialRows}
+        events={events}
         role={staff.role}
         prefillArea={resolved.area}
         prefillPickupId={resolved.pickupId}

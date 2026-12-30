@@ -1,4 +1,4 @@
-import { CalendarClock, Filter } from "lucide-react";
+import { ArrowRight, CalendarClock, FileText, Filter, HeartHandshake } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { CategoryBreakdown } from "@/components/impact/CategoryBreakdown";
@@ -10,6 +10,7 @@ import { KpiCards } from "@/components/impact/KpiCards";
 import { MonthlyTrendChart } from "@/components/impact/MonthlyTrendChart";
 import { OperationalScopePreview } from "@/components/impact/OperationalScopePreview";
 import { PageHero } from "@/components/ui/PageHero";
+import { getPublicStories } from "@/lib/content/participation";
 import { Link } from "@/lib/i18n/routing";
 import {
   formatIndianNumber,
@@ -45,7 +46,11 @@ export default async function ImpactPage({
   const t = await getTranslations({ locale, namespace: "impactPage" });
   const dashT = await getTranslations({ locale, namespace: "dashboard" });
   const navT = await getTranslations({ locale, namespace: "nav" });
-  const snapshot = await getPublicImpactSnapshot();
+  const [snapshot, stories] = await Promise.all([
+    getPublicImpactSnapshot(),
+    getPublicStories(locale),
+  ]);
+  const featuredStory = stories.find((s) => s.isFeaturedOnDashboard) ?? stories[0] ?? null;
   const filtered = hasFilters
     ? await getFilteredImpact({ startDate: start, endDate: end, category })
     : null;
@@ -79,6 +84,13 @@ export default async function ImpactPage({
               {dashT("lastUpdated")}: <strong>{lastUpdatedLabel}</strong>
             </span>
             <DownloadAggregateCsvButton byMonth={activeMonths} byCategory={activeCategories} />
+            <Link
+              href="/reports"
+              className="motion-lift glass-btn-gold inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-sm font-extrabold text-ink"
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>{navT("reports")}</span>
+            </Link>
           </div>
         }
       />
@@ -265,7 +277,41 @@ export default async function ImpactPage({
           </section>
         ) : null}
 
-        <HowWeCountPanel showFullLink={false} />
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <HowWeCountPanel showFullLink={false} />
+          </div>
+          <aside className="glass-surface flex flex-col justify-between rounded-3xl border p-6 lg:col-span-5">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-pink/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-pink">
+                  <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    {featuredStory ? `${featuredStory.locationLabel}` : dashT("story.eyebrow")}
+                  </span>
+                </span>
+              </div>
+              <h2 className="mt-3 font-display text-2xl font-extrabold text-ink">
+                {featuredStory ? featuredStory.title : dashT("story.title")}
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+                {featuredStory ? featuredStory.summary : dashT("story.body")}
+              </p>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+              <p className="text-xs font-medium text-muted">
+                {featuredStory?.featuredName ? featuredStory.featuredName : dashT("story.note")}
+              </p>
+              <Link
+                href="/stories"
+                className="inline-flex items-center gap-1 text-sm font-extrabold text-pink hover:underline"
+              >
+                <span>{navT("stories")}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
   );

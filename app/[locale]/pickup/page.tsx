@@ -17,8 +17,15 @@ const FALLBACK_CATEGORIES = [
   { slug: "household_misc", label: "Other Household Essentials" },
 ];
 
-export default async function PickupPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function PickupPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ category?: string }>;
+}) {
   const { locale } = await params;
+  const resolved = await searchParams;
   const t = await getTranslations({ locale, namespace: "pickup" });
   const navT = await getTranslations({ locale, namespace: "nav" });
   const snapshot = await getPublicImpactSnapshot();
@@ -30,6 +37,10 @@ export default async function PickupPage({ params }: { params: Promise<{ locale:
           label: getLocalizedCategoryName(cat, locale),
         }))
       : FALLBACK_CATEGORIES;
+
+  const initialCategory = categories.some((c) => c.slug === resolved.category)
+    ? resolved.category
+    : undefined;
 
   return (
     <div className="space-y-8 pb-8">
@@ -43,7 +54,7 @@ export default async function PickupPage({ params }: { params: Promise<{ locale:
 
       <div className="mx-auto grid max-w-[1840px] gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-8">
-          <PickupRequestForm categories={categories} />
+          <PickupRequestForm categories={categories} initialCategory={initialCategory} />
         </div>
 
         <aside className="space-y-5 lg:col-span-4">

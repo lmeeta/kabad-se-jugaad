@@ -12,9 +12,10 @@ export default async function AdminDistributionsPage() {
 
   let categories: CategoryChoice[] = [];
   let initialRows: DistributionRowItem[] = [];
+  let events: { id: string; titleEn: string }[] = [];
 
   if (supabase) {
-    const [catRes, distRes] = await Promise.all([
+    const [catRes, distRes, eventsRes] = await Promise.all([
       supabase
         .from("item_categories")
         .select("slug, name_en, default_unit")
@@ -23,11 +24,16 @@ export default async function AdminDistributionsPage() {
       supabase
         .from("distributions")
         .select(
-          "id, occurred_on, recipient_type, area, category_slug, unit, weight_kg, item_count, beneficiaries_count, event_label, source",
+          "id, occurred_on, recipient_type, area, category_slug, unit, weight_kg, item_count, beneficiaries_count, event_label, event_id, recipient_contact, notes, source",
         )
         .order("occurred_on", { ascending: false })
         .order("created_at", { ascending: false })
         .limit(40),
+      supabase
+        .from("events")
+        .select("id, title_en")
+        .order("starts_at", { ascending: false })
+        .limit(30),
     ]);
 
     categories = (catRes.data ?? []).map((c) => ({
@@ -35,6 +41,8 @@ export default async function AdminDistributionsPage() {
       nameEn: c.name_en,
       defaultUnit: c.default_unit,
     }));
+
+    events = (eventsRes.data ?? []).map((e) => ({ id: e.id, titleEn: e.title_en }));
 
     initialRows = (distRes.data ?? []).map((r) => ({
       id: r.id,
@@ -47,6 +55,9 @@ export default async function AdminDistributionsPage() {
       itemCount: r.item_count,
       beneficiariesCount: r.beneficiaries_count,
       eventLabel: r.event_label,
+      eventId: r.event_id,
+      recipientContact: r.recipient_contact,
+      notes: r.notes,
       source: r.source,
     }));
   }
@@ -60,7 +71,12 @@ export default async function AdminDistributionsPage() {
         </p>
       </div>
 
-      <DistributionLogClient categories={categories} initialRows={initialRows} role={staff.role} />
+      <DistributionLogClient
+        categories={categories}
+        initialRows={initialRows}
+        events={events}
+        role={staff.role}
+      />
     </div>
   );
 }

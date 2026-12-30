@@ -13,6 +13,12 @@
     "initiatives": "",
     "about": "",
     "contact": "",
+    "community": "",
+    "events": "",
+    "gallery": "",
+    "volunteer": "",
+    "stories": "",
+    "reports": "",
     "requestPickup": "",
     "whatsappChannel": "",
     "whatsappChat": "",
@@ -126,6 +132,22 @@
       "volunteerCardTitle": "",
       "volunteerCardBody": "",
       "volunteerCardAction": ""
+    },
+    "exploreLiveCta": "",
+    "previewLedger": {
+      "eyebrow": "",
+      "title": "",
+      "analyticsBadge": "",
+      "analyticsTitle": "",
+      "analyticsBody": "",
+      "featureFiltersTitle": "",
+      "featureFiltersBody": "",
+      "featureTrendsTitle": "",
+      "featureTrendsBody": "",
+      "featureCsvTitle": "",
+      "featureCsvBody": "",
+      "baselineSummary": "",
+      "cycleBankLink": ""
     }
   },
   "impactPage": {
@@ -177,6 +199,10 @@
     "pickupBody": "",
     "contactTitle": "",
     "contactBody": "",
+    "volunteerTitle": "",
+    "volunteerBody": "",
+    "eventTitle": "",
+    "eventBody": "",
     "backToDashboard": "",
     "joinWhatsapp": ""
   },
@@ -196,7 +222,13 @@
       "s5Title": "",
       "s5Body": ""
     },
-    "cta": ""
+    "cta": "",
+    "scrollCue": "",
+    "exploreJourneyCta": "",
+    "seeFullStep": "",
+    "stationLabel": "",
+    "stepLabel": "",
+    "ctaBannerTitle": ""
   },
   "about": {
     "title": "",
@@ -204,6 +236,7 @@
     "overviewBody": "",
     "supportersTitle": "",
     "supportersBody": "",
+    "readMoreLink": "",
     "detailsTitle": "",
     "details": {
       "nameLabel": "",
@@ -217,8 +250,10 @@
     }
   },
   "initiatives": {
+    "eyebrow": "",
     "title": "",
     "subtitle": "",
+    "allLink": "",
     "readMore": "",
     "requestHelpNote": ""
   },
@@ -255,5 +290,79 @@
     "terms": "",
     "refund": "",
     "admin": ""
+  },
+  "volunteerPage": {
+    "eyebrow": "",
+    "title": "",
+    "subtitle": "",
+    "form": {
+      "fullName": "",
+      "phone": "",
+      "email": "",
+      "skills": "",
+      "availability": "",
+      "affiliation": "",
+      "heardAbout": "",
+      "heardOptions": {
+        "whatsapp": "",
+        "instagram": "",
+        "friend_family": "",
+        "college_company": "",
+        "news_print": "",
+        "walk_in": "",
+        "other": ""
+      },
+      "notes": "",
+      "consent": "",
+      "submit": "",
+      "submitting": ""
+    }
+  },
+  "eventsPage": {
+    "eyebrow": "",
+    "title": "",
+    "subtitle": "",
+    "upcomingTitle": "",
+    "pastTitle": "",
+    "emptyUpcoming": "",
+    "viewDetails": "",
+    "rsvpTitle": "",
+    "rsvpSubtitle": "",
+    "impactNote": "",
+    "form": {
+      "attendeeName": "",
+      "phone": "",
+      "email": "",
+      "guestsCount": "",
+      "notes": "",
+      "consent": "",
+      "submit": "",
+      "submitting": ""
+    }
+  },
+  "galleryPage": {
+    "eyebrow": "",
+    "title": "",
+    "subtitle": "",
+    "allCategories": "",
+    "empty": "",
+    "howtoTitle": "",
+    "closeModal": ""
+  },
+  "storiesPage": {
+    "eyebrow": "",
+    "title": "",
+    "subtitle": "",
+    "empty": ""
+  },
+  "reportsPage": {
+    "eyebrow": "",
+    "title": "",
+    "subtitle": "",
+    "finalisedBadge": "",
+    "openBadge": "",
+    "downloadCsv": "",
+    "printPdf": "",
+    "empty": ""
   }
 }

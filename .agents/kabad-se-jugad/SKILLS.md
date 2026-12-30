@@ -46,7 +46,7 @@ When in doubt about effort or polish, spend it on 1 and 2.
 
 Build strictly in phase order. Do not start a later phase's features early, but design tables so they will not need rebuilding. Full acceptance criteria are in `FEATURES.md` (feature IDs shown below).
 
-**Current phase:** Phase 1 (update this line as phases complete).
+**Current phase:** Phase 2 (Participation built; Phase 1 + Phase 2 migrations ready for Supabase deploy).
 
 ### Phase 1: Impact first (go live with a credible, real-data dashboard)
 Recommended build order: setup and schema → auth and roles → logging forms → historical import → dashboard → homepage and public shell → pickup requests → policy pages → backups.

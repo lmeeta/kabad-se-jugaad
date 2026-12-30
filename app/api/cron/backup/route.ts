@@ -23,17 +23,37 @@ export async function GET(request: Request): Promise<NextResponse> {
     );
   }
 
-  const [categories, baseline, collections, distributions, pickups, contacts, batches, audit] =
-    await Promise.all([
-      adminClient.from("item_categories").select("*"),
-      adminClient.from("impact_baseline").select("*"),
-      adminClient.from("collections").select("*"),
-      adminClient.from("distributions").select("*"),
-      adminClient.from("pickup_requests").select("*"),
-      adminClient.from("contact_messages").select("*"),
-      adminClient.from("import_batches").select("*"),
-      adminClient.from("audit_log").select("*"),
-    ]);
+  const [
+    categories,
+    baseline,
+    collections,
+    distributions,
+    pickups,
+    contacts,
+    batches,
+    audit,
+    volunteers,
+    events,
+    eventRegs,
+    gallery,
+    stories,
+    reports,
+  ] = await Promise.all([
+    adminClient.from("item_categories").select("*"),
+    adminClient.from("impact_baseline").select("*"),
+    adminClient.from("collections").select("*"),
+    adminClient.from("distributions").select("*"),
+    adminClient.from("pickup_requests").select("*"),
+    adminClient.from("contact_messages").select("*"),
+    adminClient.from("import_batches").select("*"),
+    adminClient.from("audit_log").select("*"),
+    adminClient.from("volunteers").select("*"),
+    adminClient.from("events").select("*"),
+    adminClient.from("event_registrations").select("*"),
+    adminClient.from("gallery_items").select("*"),
+    adminClient.from("stories").select("*"),
+    adminClient.from("report_months").select("*"),
+  ]);
 
   const payload = {
     exportedAt: new Date().toISOString(),
@@ -46,6 +66,12 @@ export async function GET(request: Request): Promise<NextResponse> {
       contact_messages: contacts.data ?? [],
       import_batches: batches.data ?? [],
       audit_log: audit.data ?? [],
+      volunteers: volunteers.data ?? [],
+      events: events.data ?? [],
+      event_registrations: eventRegs.data ?? [],
+      gallery_items: gallery.data ?? [],
+      stories: stories.data ?? [],
+      report_months: reports.data ?? [],
     },
   };
 

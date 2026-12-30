@@ -2,10 +2,14 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Award,
+  BarChart3,
   Bike,
+  Building2,
   CalendarClock,
   CheckCircle2,
   Compass,
+  FileSpreadsheet,
   HandHeart,
   HeartHandshake,
   HeartPulse,
@@ -13,20 +17,16 @@ import {
   MessageCircle,
   Recycle,
   Scale,
+  SlidersHorizontal,
   Sparkles,
   Truck,
   Wrench,
 } from "lucide-react";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
-import { CategoryBreakdown } from "@/components/impact/CategoryBreakdown";
 import { CircularLoopArt } from "@/components/impact/CircularLoopArt";
-import { DestinationBreakdown } from "@/components/impact/DestinationBreakdown";
-import { GoalTrackerCard } from "@/components/impact/GoalTrackerCard";
-import { HowWeCountPanel } from "@/components/impact/HowWeCountPanel";
 import { KpiCards } from "@/components/impact/KpiCards";
-import { MonthlyTrendChart } from "@/components/impact/MonthlyTrendChart";
-import { OperationalScopePreview } from "@/components/impact/OperationalScopePreview";
 import { INITIATIVES } from "@/lib/content/initiatives";
 import { Link } from "@/lib/i18n/routing";
 import {
@@ -50,18 +50,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: "dashboard" });
   const howT = await getTranslations({ locale, namespace: "howItWorks" });
   const initT = await getTranslations({ locale, namespace: "initiatives" });
+  const aboutT = await getTranslations({ locale, namespace: "about" });
+  const footerT = await getTranslations({ locale, namespace: "footer" });
+  const navT = await getTranslations({ locale, namespace: "nav" });
   const snapshot = await getPublicImpactSnapshot();
   const whatsappChannel = process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL;
 
   const lastUpdatedLabel = snapshot.freshness?.lastUpdatedOn
     ? formatIstDate(snapshot.freshness.lastUpdatedOn, locale)
     : formatIstDate(snapshot.approvedBaseline.asOfDate, locale);
-
-  const hasMonthlyOrCategoryLogs =
-    snapshot.byMonth.length > 0 ||
-    snapshot.byCategory.some(
-      (cat) => cat.collectedKg > 0 || cat.collectedCount > 0 || cat.distributedKg > 0,
-    );
 
   const heroCollected =
     snapshot.hasLiveData && snapshot.totals
@@ -81,6 +78,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       step: "01",
       icon: Truck,
       accent: "bg-gold/25 text-ink border-gold/50",
+      imageSrc: "/images/stages/stage-1.jpg",
       title: howT("stations.s1Title"),
       body: howT("stations.s1Body"),
     },
@@ -88,6 +86,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       step: "02",
       icon: Scale,
       accent: "bg-teal/15 text-teal border-teal/30",
+      imageSrc: "/images/stages/stage-2.jpg",
       title: howT("stations.s2Title"),
       body: howT("stations.s2Body"),
     },
@@ -95,6 +94,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       step: "03",
       icon: Wrench,
       accent: "bg-grass/25 text-ink border-grass/50",
+      imageSrc: "/images/stages/stage-3.jpg",
       title: howT("stations.s3Title"),
       body: howT("stations.s3Body"),
     },
@@ -102,6 +102,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       step: "04",
       icon: HeartHandshake,
       accent: "bg-pink/15 text-pink border-pink/30",
+      imageSrc: "/images/stages/stage-4.jpg",
       title: howT("stations.s4Title"),
       body: howT("stations.s4Body"),
     },
@@ -388,7 +389,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             href="#impact-overview"
             className="motion-lift glass-btn group inline-flex min-h-[40px] items-center gap-2 rounded-full border px-5 text-xs font-extrabold uppercase tracking-wider text-ink"
           >
-            <span>Explore Live Impact Dashboard</span>
+            <span>{t("exploreLiveCta")}</span>
             <ArrowDown
               className="h-3.5 w-3.5 text-pink transition-transform group-hover:translate-y-0.5"
               aria-hidden="true"
@@ -397,49 +398,95 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* Section 2: Impact Dashboard Band (Crisp White Surface) */}
+      {/* Section 2: Compact Impact Summary + Full Dashboard Preview */}
       <section id="impact-overview" className="border-b-2 border-line bg-bg py-16 sm:py-20">
-        <div className="mx-auto max-w-[1840px] space-y-10 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1840px] space-y-8 px-4 sm:px-6 lg:px-8">
           <div className="reveal-section flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-pink">
                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                <span>Transparent Impact Ledger</span>
+                <span>{t("previewLedger.eyebrow")}</span>
               </span>
               <h2 className="mt-1.5 font-display text-3xl font-extrabold text-ink sm:text-4xl lg:text-5xl">
-                Verified Numbers Across Nagpur
+                {t("previewLedger.title")}
               </h2>
             </div>
-            {!snapshot.isConfigured ? (
-              <span className="rounded-xl border border-gold/50 bg-gold/15 px-3.5 py-2 text-xs font-bold text-ink">
-                Baseline Preview Mode · Connect Supabase for live monthly logs
-              </span>
-            ) : (
-              <span className="text-xs font-bold text-muted">{t("baselineBadge")}</span>
-            )}
+            <Link
+              href="/impact"
+              className="motion-lift glass-btn-grass group inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 text-sm font-extrabold text-ink"
+            >
+              <BarChart3 className="h-4 w-4" aria-hidden="true" />
+              <span>{navT("fullDashboard")}</span>
+              <ArrowRight className="arrow-slide h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
 
           <KpiCards snapshot={snapshot} />
 
-          <div className="reveal-section">
-            <GoalTrackerCard snapshot={snapshot} />
-          </div>
-
-          <div className="reveal-section">
-            {hasMonthlyOrCategoryLogs ? (
-              <div className="grid gap-6 lg:grid-cols-2">
-                <MonthlyTrendChart rows={snapshot.byMonth} />
-                <CategoryBreakdown rows={snapshot.byCategory} />
-              </div>
-            ) : (
-              <OperationalScopePreview />
-            )}
-          </div>
-
           <div className="reveal-section grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <DestinationBreakdown rows={snapshot.byDestination} />
+            {/* Concise Glimpse Card linking to Full Interactive Dashboard */}
+            <div className="glass-surface flex flex-col justify-between rounded-3xl border p-6 sm:p-8 lg:col-span-7">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-teal/25 bg-teal/10 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-teal">
+                    <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{t("previewLedger.analyticsBadge")}</span>
+                  </span>
+                  <span className="text-xs font-bold text-muted">{t("baselineBadge")}</span>
+                </div>
+                <h3 className="mt-4 font-display text-2xl font-extrabold text-ink sm:text-3xl">
+                  {t("previewLedger.analyticsTitle")}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
+                  {t("previewLedger.analyticsBody")}
+                </p>
+
+                <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                  <div className="glass-card rounded-2xl border p-3.5">
+                    <SlidersHorizontal className="h-4 w-4 text-pink" aria-hidden="true" />
+                    <p className="mt-2 text-xs font-extrabold text-ink">
+                      {t("previewLedger.featureFiltersTitle")}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-muted">
+                      {t("previewLedger.featureFiltersBody")}
+                    </p>
+                  </div>
+                  <div className="glass-card rounded-2xl border p-3.5">
+                    <BarChart3 className="h-4 w-4 text-teal" aria-hidden="true" />
+                    <p className="mt-2 text-xs font-extrabold text-ink">
+                      {t("previewLedger.featureTrendsTitle")}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-muted">
+                      {t("previewLedger.featureTrendsBody")}
+                    </p>
+                  </div>
+                  <div className="glass-card rounded-2xl border p-3.5">
+                    <FileSpreadsheet className="h-4 w-4 text-gold" aria-hidden="true" />
+                    <p className="mt-2 text-xs font-extrabold text-ink">
+                      {t("previewLedger.featureCsvTitle")}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-muted">
+                      {t("previewLedger.featureCsvBody")}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+                <p className="text-xs font-semibold text-muted">
+                  {!snapshot.isConfigured ? t("previewLedger.baselineSummary") : t("baselineBadge")}
+                </p>
+                <Link
+                  href="/impact"
+                  className="motion-lift glass-btn-gold group inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 text-sm font-extrabold text-ink"
+                >
+                  <span>{t("secondaryCta")}</span>
+                  <ArrowRight className="arrow-slide h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
+
+            {/* Featured Field Story Card */}
             <aside className="card-interactive glass-surface group flex flex-col justify-between rounded-3xl border border-l-4 border-l-pink p-6 lg:col-span-5">
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -463,7 +510,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   href="/initiatives/cycle-bank"
                   className="inline-flex min-h-[40px] items-center gap-1 text-sm font-extrabold text-pink hover:underline"
                 >
-                  <span>Cycle Bank</span>
+                  <span>{t("previewLedger.cycleBankLink")}</span>
                   <ArrowRight className="arrow-slide h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -472,7 +519,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* Section 3: How It Works Band (Distinct Soft Sky-Slate Section) */}
+      {/* Section 3: How It Works Preview Band */}
       <section className="border-b-2 border-line bg-surface py-16 text-ink sm:py-20">
         <div className="mx-auto max-w-[1840px] px-4 sm:px-6 lg:px-8">
           <div className="reveal-section flex flex-wrap items-end justify-between gap-4">
@@ -490,7 +537,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               href="/how-it-works"
               className="motion-lift glass-btn-gold group inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 text-sm font-extrabold text-ink"
             >
-              <span>Full Journey</span>
+              <span>{howT("exploreJourneyCta")}</span>
               <ArrowRight className="arrow-slide h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -499,39 +546,55 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {journeyPreview.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div
+                <Link
                   key={item.step}
-                  className={`card-interactive glass-card reveal-section group reveal-stagger-${idx + 1} rounded-2xl border p-6`}
+                  href="/how-it-works"
+                  className={`card-interactive glass-card reveal-section group reveal-stagger-${idx + 1} flex flex-col justify-between overflow-hidden rounded-2xl border p-4`}
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <span
-                      className={`icon-spring flex h-12 w-12 items-center justify-center rounded-2xl border ${item.accent}`}
-                    >
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </span>
-                    <span className="font-display text-2xl font-extrabold text-line">
-                      {item.step}
-                    </span>
+                  <div>
+                    <div className="mb-4 overflow-hidden rounded-xl border border-line/70 bg-[#FFF5D7]">
+                      <Image
+                        src={item.imageSrc}
+                        alt={item.title}
+                        width={1152}
+                        height={864}
+                        className="h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={`icon-spring flex h-10 w-10 items-center justify-center rounded-xl border ${item.accent}`}
+                      >
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-display text-xl font-extrabold text-line">
+                        {item.step}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-display text-lg font-extrabold text-ink">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.body}</p>
                   </div>
-                  <h3 className="mt-4 font-display text-xl font-extrabold text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
-                </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-pink">
+                    <span>{howT("seeFullStep")}</span>
+                    <ArrowRight className="arrow-slide h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Section 4: Programmes & Initiatives Showcase (Crisp White Section) */}
+      {/* Section 4: Programmes & Initiatives Preview */}
       <section className="border-b-2 border-line bg-bg py-16 sm:py-20">
         <div className="mx-auto max-w-[1840px] px-4 sm:px-6 lg:px-8">
           <div className="reveal-section flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-pink">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
-                <span>Amar Swarup Foundation Programmes</span>
+                <span>{initT("eyebrow")}</span>
               </span>
               <h2 className="mt-1.5 font-display text-3xl font-extrabold text-ink sm:text-4xl lg:text-5xl">
                 {initT("title")}
@@ -542,7 +605,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               href="/initiatives"
               className="motion-lift glass-btn group inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-4 text-sm font-extrabold text-ink"
             >
-              <span>All Initiatives</span>
+              <span>{initT("allLink")}</span>
               <ArrowUpRight className="arrow-slide h-4 w-4 text-pink" aria-hidden="true" />
             </Link>
           </div>
@@ -583,11 +646,53 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* Section 5: Methodology & Join the Movement (Distinct Soft Sky-Slate Section) */}
+      {/* Section 5: About Foundation & Join the Movement Preview */}
       <section className="bg-surface py-16 sm:py-20">
-        <div className="mx-auto max-w-[1840px] space-y-12 px-4 sm:px-6 lg:px-8">
-          <div className="reveal-section">
-            <HowWeCountPanel showFullLink />
+        <div className="mx-auto max-w-[1840px] space-y-8 px-4 sm:px-6 lg:px-8">
+          {/* Compact About Trust Preview */}
+          <div className="reveal-section glass-surface flex flex-col justify-between gap-6 rounded-3xl border p-6 sm:p-8 lg:flex-row lg:items-center">
+            <div className="max-w-3xl space-y-3">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-gold/20 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-ink">
+                  <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{footerT("trustLine")}</span>
+                </span>
+              </div>
+              <h2 className="font-display text-2xl font-extrabold text-ink sm:text-3xl">
+                {aboutT("title")}
+              </h2>
+              <p className="text-sm leading-relaxed text-muted sm:text-base">
+                {aboutT("subtitle")}
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {["TCS", "Mahindra", "Nagpur Municipal Corporation (NMC)"].map((supporter) => (
+                  <span
+                    key={supporter}
+                    className="glass-btn inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold text-ink"
+                  >
+                    <Award className="h-3.5 w-3.5 text-pink" aria-hidden="true" />
+                    {supporter}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Link
+                href="/about"
+                className="motion-lift glass-btn group inline-flex min-h-[46px] items-center gap-2 rounded-xl border px-5 text-sm font-extrabold text-ink"
+              >
+                <span>{aboutT("readMoreLink")}</span>
+                <ArrowRight className="arrow-slide h-4 w-4 text-pink" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/contact"
+                className="motion-lift glass-btn-gold group inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 text-sm font-extrabold text-ink"
+              >
+                <span>{navT("contact")}</span>
+                <ArrowUpRight className="arrow-slide h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
 
           <div className="reveal-section glass-card rounded-3xl border p-6 sm:p-10">
@@ -615,7 +720,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </div>
                 <Link
                   href="/pickup"
-                  className="mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-ink px-4 text-sm font-extrabold text-card"
+                  className="nav-cta-sheen mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-ink px-4 text-sm font-extrabold text-card transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:shadow-elevated active:scale-[0.98]"
                 >
                   <span>{t("participation.pickupCardAction")}</span>
                   <ArrowRight className="arrow-slide h-4 w-4" aria-hidden="true" />
@@ -664,7 +769,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <p className="mt-2 text-sm text-muted">{t("participation.volunteerCardBody")}</p>
                 </div>
                 <Link
-                  href="/contact"
+                  href="/volunteer"
                   className="glass-btn mt-6 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border px-4 text-sm font-extrabold text-ink"
                 >
                   <span>{t("participation.volunteerCardAction")}</span>

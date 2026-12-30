@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 
+import { TurnstileField } from "@/components/forms/TurnstileField";
 import { useRouter } from "@/lib/i18n/routing";
 
 export function ContactForm() {
@@ -16,6 +17,8 @@ export function ContactForm() {
   const [message, setMessage] = useState("");
   const [hasConsent, setHasConsent] = useState(false);
   const [website, setWebsite] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -40,12 +43,14 @@ export function ContactForm() {
           message,
           hasConsent,
           website,
+          turnstileToken,
         }),
       });
 
       if (!response.ok) {
         const data = (await response.json()) as { error?: string };
         setError(data.error ?? "Unable to send message.");
+        setTurnstileResetKey((prev) => prev + 1);
         setSubmitting(false);
         return;
       }
@@ -174,6 +179,8 @@ export function ContactForm() {
         />
         <span>{t("consent")}</span>
       </label>
+
+      <TurnstileField onTokenChange={setTurnstileToken} resetKey={turnstileResetKey} />
 
       <button
         type="submit"

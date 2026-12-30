@@ -16,6 +16,10 @@ export function SiteFooter() {
     { href: "/impact", label: navT("fullDashboard") },
     { href: "/pickup", label: navT("requestPickup") },
     { href: "/how-it-works", label: navT("howItWorks") },
+    { href: "/events", label: navT("events") },
+    { href: "/gallery", label: navT("gallery") },
+    { href: "/volunteer", label: navT("volunteer") },
+    { href: "/reports", label: navT("reports") },
     { href: "/initiatives", label: navT("initiatives") },
     { href: "/about", label: navT("about") },
   ] as const;
@@ -62,26 +66,26 @@ export function SiteFooter() {
       <div className="relative z-10 mx-auto max-w-[1840px] px-4 pt-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand & Direct Contact */}
-          <div className="md:col-span-5">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-gold backdrop-blur-md">
-                <Truck className="h-4 w-4" aria-hidden="true" />
+          <div className="md:col-span-4">
+            <div className="flex items-center gap-3.5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-gold backdrop-blur-md">
+                <Truck className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="font-display text-xl font-extrabold leading-none text-[#FFFDF7]">
+                <p className="font-display text-2xl font-extrabold leading-none text-[#FFFDF7] sm:text-3xl">
                   {siteT("brandName")}
                 </p>
-                <p className="mt-1 text-xs font-bold text-gold">{t("trustLine")}</p>
+                <p className="mt-1.5 text-sm font-bold text-gold">{t("trustLine")}</p>
               </div>
             </div>
 
-            <p className="mt-3.5 max-w-md text-sm leading-relaxed text-[#F5E7CE]">
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#F5E7CE]">
               {siteT("tagline")}
             </p>
 
-            <div className="mt-5 space-y-2.5 text-sm font-medium text-[#FFFDF7]">
-              <p className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-blush" aria-hidden="true" />
+            <div className="mt-5 space-y-3 text-base font-medium text-[#FFFDF7]">
+              <p className="flex items-center gap-3">
+                <Mail className="h-5 w-5 shrink-0 text-blush" aria-hidden="true" />
                 <a
                   href="mailto:amarswarupfoundation.org@gmail.com"
                   className="transition-colors hover:text-gold"
@@ -89,14 +93,14 @@ export function SiteFooter() {
                   amarswarupfoundation.org@gmail.com
                 </a>
               </p>
-              <p className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-blush" aria-hidden="true" />
+              <p className="flex items-center gap-3">
+                <Phone className="h-5 w-5 shrink-0 text-blush" aria-hidden="true" />
                 <a href="tel:+919226364553" className="transition-colors hover:text-gold">
                   +91 92263 64553
                 </a>
               </p>
-              <p className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 shrink-0 text-blush" aria-hidden="true" />
+              <p className="flex items-center gap-3">
+                <MapPin className="h-5 w-5 shrink-0 text-blush" aria-hidden="true" />
                 <span>Nagpur, Maharashtra</span>
               </p>
             </div>
@@ -106,28 +110,28 @@ export function SiteFooter() {
                 href={whatsappChannel}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 text-xs font-bold text-[#FFFDF7] backdrop-blur-md transition-colors hover:border-gold/60 hover:text-gold"
+                className="mt-5 inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 text-sm font-bold text-[#FFFDF7] backdrop-blur-md transition-colors hover:border-gold/60 hover:text-gold"
               >
                 <span>{navT("whatsappChannel")}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             ) : null}
           </div>
 
           {/* Explore Links */}
-          <div className="md:col-span-3">
-            <h2 className="font-display text-xs font-extrabold uppercase tracking-widest text-blush">
+          <div className="md:col-span-4">
+            <h2 className="font-display text-sm font-extrabold uppercase tracking-widest text-blush">
               {t("quickLinks")}
             </h2>
-            <ul className="mt-3.5 space-y-1.5 text-sm font-semibold text-[#FFFDF7]">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-base font-semibold text-[#FFFDF7]">
               {exploreLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group inline-flex min-h-[34px] items-center gap-2 transition-colors hover:text-gold"
+                    className="group inline-flex min-h-[38px] items-center gap-2.5 transition-colors hover:text-gold"
                   >
                     <span
-                      className="h-1 w-1 rounded-full bg-gold/60 transition-all duration-200 group-hover:w-2.5 group-hover:bg-gold"
+                      className="h-1.5 w-1.5 rounded-full bg-gold/60 transition-all duration-200 group-hover:w-3 group-hover:bg-gold"
                       aria-hidden="true"
                     />
                     <span>{item.label}</span>
@@ -139,15 +143,15 @@ export function SiteFooter() {
 
           {/* Policies & Dark Smoked-Glass Team Portal */}
           <div className="md:col-span-4">
-            <h2 className="font-display text-xs font-extrabold uppercase tracking-widest text-blush">
+            <h2 className="font-display text-sm font-extrabold uppercase tracking-widest text-blush">
               {t("policies")}
             </h2>
-            <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm font-semibold text-[#FFFDF7]">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-base font-semibold text-[#FFFDF7]">
               {policyLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-[34px] items-center transition-colors hover:text-gold"
+                    className="inline-flex min-h-[38px] items-center transition-colors hover:text-gold"
                   >
                     {item.label}
                   </Link>
@@ -157,21 +161,21 @@ export function SiteFooter() {
 
             <NextLink
               href="/admin/login"
-              className="group mt-6 flex items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/10 px-4 py-3.5 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/60 hover:bg-white/15"
+              className="group mt-6 flex items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/60 hover:bg-white/15"
             >
-              <div className="flex items-center gap-3">
-                <span className="icon-spring flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-gold/15 text-gold">
-                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              <div className="flex items-center gap-3.5">
+                <span className="icon-spring flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold/30 bg-gold/15 text-gold">
+                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-[11px] font-bold text-[#F5E7CE]">Foundation Operations</p>
-                  <p className="text-sm font-extrabold text-[#FFFDF7] transition-colors group-hover:text-gold">
+                  <p className="text-xs font-bold text-[#F5E7CE]">Foundation Operations</p>
+                  <p className="text-base font-extrabold text-[#FFFDF7] transition-colors group-hover:text-gold">
                     {t("admin")}
                   </p>
                 </div>
               </div>
               <ArrowUpRight
-                className="h-4 w-4 shrink-0 text-gold transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="h-5 w-5 shrink-0 text-gold transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </NextLink>
@@ -179,10 +183,10 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Registration Strip */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-xs text-[#F5E7CE]">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-sm text-[#F5E7CE]">
           <span className="inline-flex items-center gap-2 font-semibold text-[#FFFDF7]">
             <span
-              className="h-2 w-2 rounded-full bg-grass shadow-[0_0_8px_rgb(var(--color-grass))]"
+              className="h-2.5 w-2.5 rounded-full bg-grass shadow-[0_0_8px_rgb(var(--color-grass))]"
               aria-hidden="true"
             />
             <span>{siteT("regBadge")}</span>
