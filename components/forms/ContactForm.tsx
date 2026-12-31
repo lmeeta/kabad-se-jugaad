@@ -1,19 +1,33 @@
 "use client";
 
+import { Mail, MessageSquareText, Phone, Send, Sparkles, Tag, User } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 
 import { TurnstileField } from "@/components/forms/TurnstileField";
 import { useRouter } from "@/lib/i18n/routing";
 
-export function ContactForm() {
+const QUICK_TOPICS = [
+  "Corporate / College Collection Drive",
+  "School / NGO Item Request",
+  "Medical Bank Equipment Enquiry",
+  "Volunteer & Workshop Timing",
+  "CSR Partnership",
+  "General Question",
+] as const;
+
+type ContactFormProps = {
+  prefilledSubject?: string;
+};
+
+export function ContactForm({ prefilledSubject }: ContactFormProps) {
   const t = useTranslations("contact.form");
   const router = useRouter();
 
   const [senderName, setSenderName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [subject, setSubject] = useState("");
+  const [subject, setSubject] = useState(prefilledSubject ?? "");
   const [message, setMessage] = useState("");
   const [hasConsent, setHasConsent] = useState(false);
   const [website, setWebsite] = useState("");
@@ -21,6 +35,12 @@ export function ContactForm() {
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (prefilledSubject) {
+      setSubject(prefilledSubject);
+    }
+  }, [prefilledSubject]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -63,7 +83,51 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="glass-card space-y-5 rounded-3xl border p-6 sm:p-8">
+    <form
+      id="contact-message-form"
+      onSubmit={handleSubmit}
+      className="glass-card space-y-5 rounded-[2rem] border p-6 sm:p-9"
+    >
+      <div className="border-b border-line/70 pb-4">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-ink">
+          <Sparkles className="h-3 w-3 text-pink" aria-hidden="true" />
+          <span>Send a Note</span>
+        </span>
+        <h2 className="mt-2.5 font-display text-2xl font-extrabold text-ink sm:text-3xl">
+          Write to Amar Swarup Foundation
+        </h2>
+        <p className="mt-1 text-sm text-muted">
+          Pick a topic below or write your own subject — our Nagpur team replies directly.
+        </p>
+      </div>
+
+      {/* Quick Topic Pills */}
+      <div>
+        <p className="mb-2 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-teal">
+          <Tag className="h-3.5 w-3.5 text-pink" aria-hidden="true" />
+          <span>Quick Topic Selector</span>
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {QUICK_TOPICS.map((topic) => {
+            const isActive = subject === topic;
+            return (
+              <button
+                key={topic}
+                type="button"
+                onClick={() => setSubject(topic)}
+                className={`inline-flex min-h-[34px] items-center rounded-full border px-3 text-xs font-bold transition-all ${
+                  isActive
+                    ? "border-ink bg-ink text-gold shadow-sm"
+                    : "glass-btn text-ink hover:border-pink/40"
+                }`}
+              >
+                {topic}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {error ? (
         <div
           role="alert"
@@ -88,17 +152,24 @@ export function ContactForm() {
         <label htmlFor="contact-name" className="block text-sm font-bold text-ink">
           {t("name")} <span aria-hidden="true">*</span>
         </label>
-        <input
-          id="contact-name"
-          name="senderName"
-          type="text"
-          autoComplete="name"
-          enterKeyHint="next"
-          required
-          value={senderName}
-          onChange={(e) => setSenderName(e.target.value)}
-          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-line bg-bg px-3.5 text-base text-ink"
-        />
+        <div className="relative mt-1.5">
+          <User
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+            aria-hidden="true"
+          />
+          <input
+            id="contact-name"
+            name="senderName"
+            type="text"
+            autoComplete="name"
+            enterKeyHint="next"
+            required
+            placeholder="e.g., Priya Deshmukh"
+            value={senderName}
+            onChange={(e) => setSenderName(e.target.value)}
+            className="min-h-[48px] w-full rounded-xl border border-line bg-bg/90 pl-10 pr-3.5 text-base text-ink transition-colors focus:border-pink focus:outline-none focus:ring-2 focus:ring-pink/20"
+          />
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -106,35 +177,49 @@ export function ContactForm() {
           <label htmlFor="contact-email" className="block text-sm font-bold text-ink">
             {t("email")}
           </label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            autoCorrect="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            enterKeyHint="next"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="mt-1.5 min-h-[48px] w-full rounded-xl border border-line bg-bg px-3.5 text-base text-ink"
-          />
+          <div className="relative mt-1.5">
+            <Mail
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+              aria-hidden="true"
+            />
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="next"
+              placeholder="name@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="min-h-[48px] w-full rounded-xl border border-line bg-bg/90 pl-10 pr-3.5 text-base text-ink transition-colors focus:border-pink focus:outline-none focus:ring-2 focus:ring-pink/20"
+            />
+          </div>
         </div>
         <div>
           <label htmlFor="contact-phone" className="block text-sm font-bold text-ink">
             {t("phone")}
           </label>
-          <input
-            id="contact-phone"
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            enterKeyHint="next"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className="mt-1.5 min-h-[48px] w-full rounded-xl border border-line bg-bg px-3.5 text-base text-ink"
-          />
+          <div className="relative mt-1.5">
+            <Phone
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+              aria-hidden="true"
+            />
+            <input
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              enterKeyHint="next"
+              placeholder="+91 98XXX XXXXX"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              className="min-h-[48px] w-full rounded-xl border border-line bg-bg/90 pl-10 pr-3.5 text-base text-ink transition-colors focus:border-pink focus:outline-none focus:ring-2 focus:ring-pink/20"
+            />
+          </div>
         </div>
       </div>
 
@@ -148,9 +233,10 @@ export function ContactForm() {
           type="text"
           enterKeyHint="next"
           required
+          placeholder="Select a quick topic above or enter subject"
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-line bg-bg px-3.5 text-base text-ink"
+          className="mt-1.5 min-h-[48px] w-full rounded-xl border border-line bg-bg/90 px-3.5 text-base text-ink transition-colors focus:border-pink focus:outline-none focus:ring-2 focus:ring-pink/20"
         />
       </div>
 
@@ -158,15 +244,22 @@ export function ContactForm() {
         <label htmlFor="contact-message" className="block text-sm font-bold text-ink">
           {t("message")} <span aria-hidden="true">*</span>
         </label>
-        <textarea
-          id="contact-message"
-          name="message"
-          required
-          rows={4}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-line bg-bg p-3.5 text-base text-ink"
-        />
+        <div className="relative mt-1.5">
+          <MessageSquareText
+            className="pointer-events-none absolute left-3.5 top-4 h-4 w-4 text-muted"
+            aria-hidden="true"
+          />
+          <textarea
+            id="contact-message"
+            name="message"
+            required
+            rows={4}
+            placeholder="Share your area in Nagpur, items or drive details, or how you would like to collaborate..."
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            className="w-full rounded-xl border border-line bg-bg/90 py-3 pl-10 pr-3.5 text-base text-ink transition-colors focus:border-pink focus:outline-none focus:ring-2 focus:ring-pink/20"
+          />
+        </div>
       </div>
 
       <label className="flex min-h-[48px] cursor-pointer items-start gap-3 rounded-2xl border border-line bg-surface/60 p-4 text-sm font-medium text-ink">
@@ -185,9 +278,10 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="motion-lift glass-btn-gold min-h-[52px] w-full rounded-2xl px-5 text-base font-extrabold text-ink disabled:opacity-60"
+        className="motion-lift glass-btn-gold group inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl px-5 text-base font-extrabold text-ink disabled:opacity-60"
       >
-        {submitting ? t("submitting") : t("submit")}
+        <Send className="icon-spring h-4 w-4" aria-hidden="true" />
+        <span>{submitting ? t("submitting") : t("submit")}</span>
       </button>
     </form>
   );

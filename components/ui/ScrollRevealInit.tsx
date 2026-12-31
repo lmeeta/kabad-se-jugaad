@@ -20,22 +20,26 @@ export function ScrollRevealInit() {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.setAttribute("data-revealed", "true");
-            observer.unobserve(entry.target);
+          } else if (entry.boundingClientRect.top > window.innerHeight * 0.96) {
+            // Reset only when scrolling back above so downward transitions replay cleanly
+            entry.target.removeAttribute("data-revealed");
           }
         }
       },
-      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -64px 0px" },
     );
 
+    const observed = new WeakSet<HTMLElement>();
+
     const scanTargets = () => {
-      const targets = Array.from(
-        document.querySelectorAll<HTMLElement>(".reveal-section:not([data-revealed='true'])"),
-      );
+      const targets = Array.from(document.querySelectorAll<HTMLElement>(".reveal-section"));
       for (const el of targets) {
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.98) {
+        if (rect.top < window.innerHeight * 0.9) {
           el.setAttribute("data-revealed", "true");
-        } else {
+        }
+        if (!observed.has(el)) {
+          observed.add(el);
           observer.observe(el);
         }
       }

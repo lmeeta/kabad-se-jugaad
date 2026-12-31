@@ -110,8 +110,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="reveal-section reveal-stagger-1 glass-surface overflow-hidden rounded-[2rem] border p-4 sm:p-5">
             <div className="overflow-hidden rounded-2xl border border-line/70 bg-[#FFF5D7]">
               <Image
-                src="/images/stages/stage-5.jpg"
-                alt="Amar Swarup Foundation Nagpur team and open community impact dashboard"
+                src="/images/about-foundation.jpg"
+                alt="Amar Swarup Foundation volunteers and elders sorting folded blankets, school bags, and books in Nagpur courtyard"
                 width={1152}
                 height={864}
                 className="h-auto w-full object-cover"
