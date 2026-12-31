@@ -1,7 +1,7 @@
 "use client";
 
 import { Mail, MessageSquareText, Phone, Send, Sparkles, Tag, User } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useState } from "react";
 
 import { TurnstileField } from "@/components/forms/TurnstileField";
@@ -16,11 +16,22 @@ const QUICK_TOPICS = [
   "General Question",
 ] as const;
 
+const QUICK_TOPICS_HI = [
+  "कॉर्पोरेट / कॉलेज संग्रह अभियान",
+  "स्कूल / एनजीओ सामान अनुरोध",
+  "मेडिकल बैंक उपकरण पूछताछ",
+  "स्वयंसेवा और वर्कशॉप समय",
+  "CSR साझेदारी",
+  "सामान्य प्रश्न",
+] as const;
+
 type ContactFormProps = {
   prefilledSubject?: string;
 };
 
 export function ContactForm({ prefilledSubject }: ContactFormProps) {
+  const locale = useLocale();
+  const isHi = locale === "hi";
   const t = useTranslations("contact.form");
   const router = useRouter();
 
@@ -91,13 +102,15 @@ export function ContactForm({ prefilledSubject }: ContactFormProps) {
       <div className="border-b border-line/70 pb-4">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-ink">
           <Sparkles className="h-3 w-3 text-pink" aria-hidden="true" />
-          <span>Send a Note</span>
+          <span>{isHi ? "संदेश लिखें" : "Send a Note"}</span>
         </span>
         <h2 className="mt-2.5 font-display text-2xl font-extrabold text-ink sm:text-3xl">
-          Write to Amar Swarup Foundation
+          {isHi ? "अमर स्वरूप फाउंडेशन को लिखें" : "Write to Amar Swarup Foundation"}
         </h2>
         <p className="mt-1 text-sm text-muted">
-          Pick a topic below or write your own subject — our Nagpur team replies directly.
+          {isHi
+            ? "नीचे विषय चुनें या अपना विषय लिखें — हमारी नागपुर टीम सीधे उत्तर देती है।"
+            : "Pick a topic below or write your own subject — our Nagpur team replies directly."}
         </p>
       </div>
 
@@ -105,10 +118,10 @@ export function ContactForm({ prefilledSubject }: ContactFormProps) {
       <div>
         <p className="mb-2 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-teal">
           <Tag className="h-3.5 w-3.5 text-pink" aria-hidden="true" />
-          <span>Quick Topic Selector</span>
+          <span>{isHi ? "त्वरित विषय चुनें" : "Quick Topic Selector"}</span>
         </p>
         <div className="flex flex-wrap gap-2">
-          {QUICK_TOPICS.map((topic) => {
+          {(isHi ? QUICK_TOPICS_HI : QUICK_TOPICS).map((topic) => {
             const isActive = subject === topic;
             return (
               <button
@@ -164,7 +177,7 @@ export function ContactForm({ prefilledSubject }: ContactFormProps) {
             autoComplete="name"
             enterKeyHint="next"
             required
-            placeholder="e.g., Priya Deshmukh"
+            placeholder={isHi ? "उदा., प्रिया देशमुख" : "e.g., Priya Deshmukh"}
             value={senderName}
             onChange={(e) => setSenderName(e.target.value)}
             className="min-h-[48px] w-full rounded-xl border border-line bg-bg/90 pl-10 pr-3.5 text-base text-ink transition-colors focus:border-pink focus:outline-none focus:ring-2 focus:ring-pink/20"
@@ -233,7 +246,11 @@ export function ContactForm({ prefilledSubject }: ContactFormProps) {
           type="text"
           enterKeyHint="next"
           required
-          placeholder="Select a quick topic above or enter subject"
+          placeholder={
+            isHi
+              ? "ऊपर त्वरित विषय चुनें या अपना विषय लिखें"
+              : "Select a quick topic above or enter subject"
+          }
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           className="mt-1.5 min-h-[48px] w-full rounded-xl border border-line bg-bg/90 px-3.5 text-base text-ink transition-colors focus:border-pink focus:outline-none focus:ring-2 focus:ring-pink/20"
@@ -254,7 +271,11 @@ export function ContactForm({ prefilledSubject }: ContactFormProps) {
             name="message"
             required
             rows={4}
-            placeholder="Share your area in Nagpur, items or drive details, or how you would like to collaborate..."
+            placeholder={
+              isHi
+                ? "नागपुर में अपना क्षेत्र, दान/अभियान विवरण या सहयोग के बारे में लिखें..."
+                : "Share your area in Nagpur, items or drive details, or how you would like to collaborate..."
+            }
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             className="w-full rounded-xl border border-line bg-bg/90 py-3 pl-10 pr-3.5 text-base text-ink transition-colors focus:border-pink focus:outline-none focus:ring-2 focus:ring-pink/20"

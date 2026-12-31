@@ -1,6 +1,7 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
+import { useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 type StageInfo = {
@@ -62,7 +63,50 @@ const STAGES: readonly StageInfo[] = [
   },
 ];
 
+const STAGES_HI: readonly StageInfo[] = [
+  {
+    id: 1,
+    shortTitle: "घर से पिकअप",
+    metricBadge: "4,500+ परिवार",
+    description: "नागपुर के परिवार एक मिनट से कम समय में उपयोगी घरेलू सामान के लिए निःशुल्क पिकअप बुक करते हैं।",
+    cardCx: CENTER_X,
+    cardCy: CENTER_Y - ROAD_RADIUS,
+    accentFill: "rgb(254, 179, 0)",
+  },
+  {
+    id: 2,
+    shortTitle: "वज़न और लॉग",
+    metricBadge: "60+ टन / वर्ष",
+    description: "हमारी टीम हर श्रेणी का वज़न मोबाइल पर दर्ज करती है — कागज़ी रजिस्टर की जगह लाइव डेटा।",
+    cardCx: CENTER_X + ROAD_RADIUS,
+    cardCy: CENTER_Y,
+    accentFill: "rgb(45, 84, 94)",
+  },
+  {
+    id: 3,
+    shortTitle: "मरम्मत व अपसाइकल",
+    metricBadge: "350+ टन बचाया",
+    description: "वर्कशॉप में साइकिल, फर्नीचर और बर्तन ठीक होते हैं और कपड़ों से थैले बनाकर कचरा रोका जाता है।",
+    cardCx: CENTER_X,
+    cardCy: CENTER_Y + ROAD_RADIUS,
+    accentFill: "rgb(155, 196, 0)",
+  },
+  {
+    id: 4,
+    shortTitle: "जनता तक मदद",
+    metricBadge: "5,000+ लाभार्थी",
+    description:
+      "ठीक किया सामान परिवारों, जिला परिषद स्कूलों, सहयोगी एनजीओ और गड़चिरोली तक पारदर्शी रूप से पहुँचता है।",
+    cardCx: CENTER_X - ROAD_RADIUS,
+    cardCy: CENTER_Y,
+    accentFill: "rgb(208, 56, 75)",
+  },
+];
+
 export function CircularLoopArt() {
+  const locale = useLocale();
+  const isHi = locale === "hi";
+  const stages = isHi ? STAGES_HI : STAGES;
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const shuttleRef = useRef<SVGGElement | null>(null);
@@ -105,14 +149,18 @@ export function CircularLoopArt() {
     return () => window.cancelAnimationFrame(frameId);
   }, [isPaused]);
 
-  const activeStage = STAGES[activeIndex] ?? STAGES[0]!;
+  const activeStage = stages[activeIndex] ?? stages[0]!;
 
   return (
     <div className={`relative w-full max-w-[780px] ${isPaused ? "loop-paused" : ""}`}>
       <div className="mb-1 flex items-center justify-between gap-2 px-1">
         <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-ink">
           <span className="inline-block h-2.5 w-2.5 rounded-full bg-gold" aria-hidden="true" />
-          <span>Circular Reuse Road · Step {activeStage.id} of 4</span>
+          <span>
+            {isHi
+              ? `पुनः उपयोग चक्र · चरण ${activeStage.id} / 4`
+              : `Circular Reuse Road · Step ${activeStage.id} of 4`}
+          </span>
         </span>
         <button
           type="button"
@@ -122,12 +170,12 @@ export function CircularLoopArt() {
           {isPaused ? (
             <>
               <Play className="h-3.5 w-3.5 text-pink" aria-hidden="true" />
-              <span>Play</span>
+              <span>{isHi ? "चलाएँ" : "Play"}</span>
             </>
           ) : (
             <>
               <Pause className="h-3.5 w-3.5 text-pink" aria-hidden="true" />
-              <span>Pause</span>
+              <span>{isHi ? "रोकें" : "Pause"}</span>
             </>
           )}
         </button>
@@ -309,7 +357,7 @@ export function CircularLoopArt() {
             fontWeight="800"
             letterSpacing="1.2"
           >
-            STAGE 0{activeStage.id}
+            {isHi ? `चरण 0${activeStage.id}` : `STAGE 0${activeStage.id}`}
           </text>
           <text
             x={CENTER_X}
@@ -334,7 +382,7 @@ export function CircularLoopArt() {
         </g>
 
         {/* 4 Station Nodes: compact numbered milestone pill when inactive; smoothly morphs to full labeled box when active */}
-        {STAGES.map((stage, idx) => {
+        {stages.map((stage, idx) => {
           const isActive = idx === activeIndex;
           const expandedW = 182;
           const cardW = isActive ? expandedW : 48;
@@ -441,7 +489,7 @@ export function CircularLoopArt() {
               · {activeStage.metricBadge}
             </p>
             <div className="flex items-center gap-1.5" aria-hidden="true">
-              {STAGES.map((stage, idx) => (
+              {stages.map((stage, idx) => (
                 <span
                   key={stage.id}
                   className={`h-2 rounded-full transition-all duration-500 ${

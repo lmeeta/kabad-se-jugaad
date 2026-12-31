@@ -28,7 +28,7 @@ import { getTranslations } from "next-intl/server";
 import { CircularLoopArt } from "@/components/impact/CircularLoopArt";
 import { HomeStoryFlow } from "@/components/impact/HomeStoryFlow";
 import { KpiCards } from "@/components/impact/KpiCards";
-import { INITIATIVES } from "@/lib/content/initiatives";
+import { getInitiatives } from "@/lib/content/initiatives";
 import { Link } from "@/lib/i18n/routing";
 import {
   formatIndianNumber,
@@ -632,37 +632,39 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
 
             <div className="mt-8 grid gap-6 md:grid-cols-2">
-              {INITIATIVES.slice(0, 2).map((item, idx) => {
-                const Icon = INITIATIVE_ICONS[item.slug] ?? Recycle;
-                return (
-                  <article
-                    key={item.slug}
-                    className={`card-interactive glass-surface reveal-section group reveal-stagger-${idx + 1} flex flex-col justify-between rounded-2xl border p-6`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-block rounded-full border border-line bg-card px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-pink">
-                          {item.tag}
-                        </span>
-                        <span className="icon-spring flex h-10 w-10 items-center justify-center rounded-xl bg-card text-ink shadow-card">
-                          <Icon className="h-5 w-5 text-teal" aria-hidden="true" />
-                        </span>
-                      </div>
-                      <h3 className="mt-4 font-display text-2xl font-extrabold text-ink">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted">{item.summary}</p>
-                    </div>
-                    <Link
-                      href={`/initiatives/${item.slug}`}
-                      className="mt-5 inline-flex min-h-[40px] items-center gap-1.5 text-sm font-extrabold text-pink hover:underline"
+              {getInitiatives(locale)
+                .slice(0, 2)
+                .map((item, idx) => {
+                  const Icon = INITIATIVE_ICONS[item.slug] ?? Recycle;
+                  return (
+                    <article
+                      key={item.slug}
+                      className={`card-interactive glass-surface reveal-section group reveal-stagger-${idx + 1} flex flex-col justify-between rounded-2xl border p-6`}
                     >
-                      <span>{initT("readMore")}</span>
-                      <ArrowRight className="arrow-slide h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </article>
-                );
-              })}
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-block rounded-full border border-line bg-card px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-pink">
+                            {item.tag}
+                          </span>
+                          <span className="icon-spring flex h-10 w-10 items-center justify-center rounded-xl bg-card text-ink shadow-card">
+                            <Icon className="h-5 w-5 text-teal" aria-hidden="true" />
+                          </span>
+                        </div>
+                        <h3 className="mt-4 font-display text-2xl font-extrabold text-ink">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-muted">{item.summary}</p>
+                      </div>
+                      <Link
+                        href={`/initiatives/${item.slug}`}
+                        className="mt-5 inline-flex min-h-[40px] items-center gap-1.5 text-sm font-extrabold text-pink hover:underline"
+                      >
+                        <span>{initT("readMore")}</span>
+                        <ArrowRight className="arrow-slide h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </article>
+                  );
+                })}
             </div>
           </div>
         </section>
@@ -689,7 +691,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   {aboutT("subtitle")}
                 </p>
                 <div className="flex flex-wrap gap-2 pt-1">
-                  {["TCS", "Mahindra", "Nagpur Municipal Corporation (NMC)"].map((supporter) => (
+                  {[
+                    "TCS",
+                    "Mahindra",
+                    locale === "hi"
+                      ? "नागपुर महानगरपालिका (NMC)"
+                      : "Nagpur Municipal Corporation (NMC)",
+                  ].map((supporter) => (
                     <span
                       key={supporter}
                       className="glass-btn inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold text-ink"

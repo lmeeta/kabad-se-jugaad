@@ -11,7 +11,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
 import { PageHero } from "@/components/ui/PageHero";
-import { getInitiativeBySlug, INITIATIVES } from "@/lib/content/initiatives";
+import { getInitiativeBySlug, getInitiatives, INITIATIVES } from "@/lib/content/initiatives";
 import { Link } from "@/lib/i18n/routing";
 
 export function generateStaticParams() {
@@ -24,14 +24,15 @@ export default async function InitiativeDetailPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const initiative = getInitiativeBySlug(slug);
+  const isHi = locale === "hi";
+  const initiative = getInitiativeBySlug(slug, locale);
   if (!initiative) {
     notFound();
   }
 
   const t = await getTranslations({ locale, namespace: "initiatives" });
   const navT = await getTranslations({ locale, namespace: "nav" });
-  const siblingInitiatives = INITIATIVES.filter((item) => item.slug !== initiative.slug);
+  const siblingInitiatives = getInitiatives(locale).filter((item) => item.slug !== initiative.slug);
 
   return (
     <div className="space-y-10 pb-12">
@@ -60,7 +61,7 @@ export default async function InitiativeDetailPage({
             </span>
 
             <h2 className="mt-5 font-display text-2xl font-extrabold text-ink">
-              Programme Highlights
+              {isHi ? "कार्यक्रम की मुख्य बातें" : "Programme Highlights"}
             </h2>
             <ul className="mt-4 space-y-3 text-base text-ink">
               {initiative.highlights.map((point) => (
@@ -96,7 +97,7 @@ export default async function InitiativeDetailPage({
               <div className="flex items-center gap-2.5">
                 <HandHeart className="h-5 w-5 text-pink" aria-hidden="true" />
                 <h2 className="font-display text-lg font-extrabold text-ink">
-                  How You Can Contribute
+                  {isHi ? "आप कैसे सहयोग कर सकते हैं" : "How You Can Contribute"}
                 </h2>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-muted">{initiative.howToHelp}</p>
@@ -105,7 +106,9 @@ export default async function InitiativeDetailPage({
             <div className="glass-card rounded-3xl border p-6">
               <div className="flex items-center gap-2.5">
                 <Users className="h-5 w-5 text-teal" aria-hidden="true" />
-                <h2 className="font-display text-lg font-extrabold text-ink">Who It Reaches</h2>
+                <h2 className="font-display text-lg font-extrabold text-ink">
+                  {isHi ? "किन तक लाभ पहुँचता है" : "Who It Reaches"}
+                </h2>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-muted">{initiative.beneficiaries}</p>
             </div>
@@ -115,7 +118,7 @@ export default async function InitiativeDetailPage({
         {/* Cross-links to other Amar Swarup Foundation programmes */}
         <section className="space-y-4 pt-2">
           <h2 className="font-display text-2xl font-extrabold text-ink">
-            Explore Other Initiatives
+            {isHi ? "अन्य पहलें देखें" : "Explore Other Initiatives"}
           </h2>
           <div className="grid gap-4 md:grid-cols-3">
             {siblingInitiatives.map((item) => (

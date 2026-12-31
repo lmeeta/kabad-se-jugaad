@@ -12,9 +12,10 @@ import {
   Truck,
   Utensils,
 } from "lucide-react";
+import { useLocale } from "next-intl";
 import { useState } from "react";
 
-import { JOURNEY_CATEGORY_FORKS, type JourneyForkKey } from "@/lib/content/journey-forks";
+import { getJourneyCategoryForks, type JourneyForkKey } from "@/lib/content/journey-forks";
 import { Link } from "@/lib/i18n/routing";
 
 const FORK_ICONS: Record<JourneyForkKey, typeof Shirt> = {
@@ -38,6 +39,7 @@ type ForkSplitStats = {
   upcyclePct: number;
   recyclePct: number;
   outcomeUnit: string;
+  outcomeUnitHi: string;
   per10KgYield: number;
   co2PerKg: number;
 };
@@ -48,6 +50,7 @@ const FORK_SPLIT_ESTIMATES: Record<JourneyForkKey, ForkSplitStats> = {
     upcyclePct: 30,
     recyclePct: 8,
     outcomeUnit: "Cloth totes & winter kits",
+    outcomeUnitHi: "कपड़े के थैले और शीतकालीन किट",
     per10KgYield: 14,
     co2PerKg: 3.2,
   },
@@ -56,6 +59,7 @@ const FORK_SPLIT_ESTIMATES: Record<JourneyForkKey, ForkSplitStats> = {
     upcyclePct: 16,
     recyclePct: 10,
     outcomeUnit: "Study desks & chairs restored",
+    outcomeUnitHi: "स्टडी डेस्क और कुर्सियाँ सुधारीं",
     per10KgYield: 2,
     co2PerKg: 1.9,
   },
@@ -64,6 +68,7 @@ const FORK_SPLIT_ESTIMATES: Record<JourneyForkKey, ForkSplitStats> = {
     upcyclePct: 10,
     recyclePct: 35,
     outcomeUnit: "Tested appliances & safe e-waste",
+    outcomeUnitHi: "जाँचे गए उपकरण व सुरक्षित ई-कचरा",
     per10KgYield: 3,
     co2PerKg: 2.8,
   },
@@ -72,6 +77,7 @@ const FORK_SPLIT_ESTIMATES: Record<JourneyForkKey, ForkSplitStats> = {
     upcyclePct: 12,
     recyclePct: 6,
     outcomeUnit: "Rural student kits assembled",
+    outcomeUnitHi: "ग्रामीण छात्र किट तैयार",
     per10KgYield: 8,
     co2PerKg: 1.7,
   },
@@ -80,17 +86,21 @@ const FORK_SPLIT_ESTIMATES: Record<JourneyForkKey, ForkSplitStats> = {
     upcyclePct: 8,
     recyclePct: 14,
     outcomeUnit: "Family kitchen sets",
+    outcomeUnitHi: "परिवार रसोई सेट",
     per10KgYield: 5,
     co2PerKg: 2.4,
   },
 };
 
 export function CategoryForkExplorer() {
+  const locale = useLocale();
+  const isHi = locale === "hi";
+  const forks = getJourneyCategoryForks(locale);
+
   const [selectedKey, setSelectedKey] = useState<JourneyForkKey>("clothes");
   const [sampleKg, setSampleKg] = useState<number>(50);
 
-  const activeFork =
-    JOURNEY_CATEGORY_FORKS.find((item) => item.key === selectedKey) ?? JOURNEY_CATEGORY_FORKS[0]!;
+  const activeFork = forks.find((item) => item.key === selectedKey) ?? forks[0]!;
   const ActiveIcon = FORK_ICONS[activeFork.key];
   const stats = FORK_SPLIT_ESTIMATES[activeFork.key];
 
@@ -111,31 +121,34 @@ export function CategoryForkExplorer() {
           <div className="max-w-2xl">
             <span className="glass-btn inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-pink">
               <GitFork className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
-              <span>Fork by Item Category</span>
+              <span>{isHi ? "श्रेणी के अनुसार मार्ग" : "Fork by Item Category"}</span>
             </span>
             <h2
               id="category-fork-heading"
               className="mt-3 font-display text-3xl font-extrabold text-ink sm:text-4xl"
             >
-              See where each item type travels next
+              {isHi
+                ? "जानें हर प्रकार का सामान आगे कहाँ जाता है"
+                : "See where each item type travels next"}
             </h2>
             <p className="mt-2 text-sm text-muted sm:text-base">
-              Pick a household category to trace workshop sorting, upcycling, or verified recycling
-              — then simulate how your donation transforms from scrap to community value.
+              {isHi
+                ? "वर्कशॉप छँटाई, अपसाइक्लिंग या प्रमाणित रीसाइक्लिंग देखने के लिए कोई घरेलू श्रेणी चुनें — और देखें आपका दान कैसे मूल्य बनता है।"
+                : "Pick a household category to trace workshop sorting, upcycling, or verified recycling — then simulate how your donation transforms from scrap to community value."}
             </p>
           </div>
           <span className="rounded-full border border-line bg-card/80 px-3 py-1 text-xs font-bold text-muted">
-            Workshop pathways · TODO(CONTENT)
+            {isHi ? "वर्कशॉप प्रक्रिया मार्ग" : "Workshop pathways"}
           </span>
         </div>
 
         {/* Interactive Category Fork Selector */}
         <div
           role="tablist"
-          aria-label="Choose item category pathway"
+          aria-label={isHi ? "सामान श्रेणी मार्ग चुनें" : "Choose item category pathway"}
           className="mt-6 flex flex-wrap gap-2.5"
         >
-          {JOURNEY_CATEGORY_FORKS.map((fork) => {
+          {forks.map((fork) => {
             const Icon = FORK_ICONS[fork.key];
             const isSelected = fork.key === activeFork.key;
             return (
@@ -185,7 +198,7 @@ export function CategoryForkExplorer() {
               className="motion-lift glass-btn-gold group inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-xl px-5 text-sm font-extrabold text-ink"
             >
               <Truck className="icon-spring h-4 w-4" aria-hidden="true" />
-              <span>Donate {activeFork.title}</span>
+              <span>{isHi ? `${activeFork.title} दान करें` : `Donate ${activeFork.title}`}</span>
               <ArrowRight className="arrow-slide h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -208,11 +221,13 @@ export function CategoryForkExplorer() {
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-gold" aria-hidden="true" />
                 <span className="font-display text-base font-extrabold text-ink">
-                  Trash → Gold Simulator ({sampleKg} kg batch)
+                  {isHi
+                    ? `कबाड़ → उपयोगी मूल्य सिम्युलेटर (${sampleKg} किग्रा बैच)`
+                    : `Trash → Gold Simulator (${sampleKg} kg batch)`}
                 </span>
               </div>
               <label className="flex items-center gap-3 text-xs font-extrabold text-ink">
-                <span>Slide Donation Weight:</span>
+                <span>{isHi ? "दान वज़न चुनें:" : "Slide Donation Weight:"}</span>
                 <input
                   type="range"
                   min={10}
@@ -220,11 +235,13 @@ export function CategoryForkExplorer() {
                   step={10}
                   value={sampleKg}
                   onChange={(e) => setSampleKg(Number(e.target.value))}
-                  aria-label="Simulate donation weight in kilograms"
+                  aria-label={
+                    isHi ? "किलोग्राम में दान वज़न चुनें" : "Simulate donation weight in kilograms"
+                  }
                   className="h-2 w-36 cursor-pointer accent-pink sm:w-48"
                 />
                 <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs font-extrabold text-gold">
-                  {sampleKg} kg
+                  {sampleKg} {isHi ? "किग्रा" : "kg"}
                 </span>
               </label>
             </div>
@@ -232,58 +249,66 @@ export function CategoryForkExplorer() {
             {/* 3-Segment Circular Allocation Bar */}
             <div
               className="mt-4 flex h-3.5 w-full overflow-hidden rounded-full bg-ink/10"
-              aria-label="Material recovery split"
+              aria-label={isHi ? "सामग्री उपयोग विभाजन" : "Material recovery split"}
             >
               <div
                 className="bg-grass transition-all duration-500"
                 style={{ width: `${stats.reusePct}%` }}
-                title={`Direct Reuse ${stats.reusePct}%`}
+                title={`${isHi ? "प्रत्यक्ष पुनः उपयोग" : "Direct Reuse"} ${stats.reusePct}%`}
               />
               <div
                 className="bg-gold transition-all duration-500"
                 style={{ width: `${stats.upcyclePct}%` }}
-                title={`Upcycled ${stats.upcyclePct}%`}
+                title={`${isHi ? "अपसाइक्लिंग" : "Upcycled"} ${stats.upcyclePct}%`}
               />
               <div
                 className="bg-teal transition-all duration-500"
                 style={{ width: `${stats.recyclePct}%` }}
-                title={`Verified Recycler ${stats.recyclePct}%`}
+                title={`${isHi ? "सत्यापित रीसाइकल" : "Verified Recycler"} ${stats.recyclePct}%`}
               />
             </div>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-4">
               <div className="rounded-xl border border-line/70 bg-card/80 px-3.5 py-2.5">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
-                  Direct Reuse ({stats.reusePct}%)
+                  {isHi ? "प्रत्यक्ष उपयोग" : "Direct Reuse"} ({stats.reusePct}%)
                 </p>
-                <p className="font-display text-lg font-extrabold text-ink">{reuseKg} kg</p>
+                <p className="font-display text-lg font-extrabold text-ink">
+                  {reuseKg} {isHi ? "किग्रा" : "kg"}
+                </p>
               </div>
               <div className="rounded-xl border border-line/70 bg-card/80 px-3.5 py-2.5">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
-                  Craft &amp; Upcycle ({stats.upcyclePct}%)
+                  {isHi ? "शिल्प व अपसाइक्लिंग" : "Craft & Upcycle"} ({stats.upcyclePct}%)
                 </p>
-                <p className="font-display text-lg font-extrabold text-ink">{upcycleKg} kg</p>
+                <p className="font-display text-lg font-extrabold text-ink">
+                  {upcycleKg} {isHi ? "किग्रा" : "kg"}
+                </p>
               </div>
               <div className="rounded-xl border border-line/70 bg-card/80 px-3.5 py-2.5">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-muted">
-                  Verified Recycle ({stats.recyclePct}%)
+                  {isHi ? "सत्यापित रीसाइकल" : "Verified Recycle"} ({stats.recyclePct}%)
                 </p>
-                <p className="font-display text-lg font-extrabold text-ink">{recycleKg} kg</p>
+                <p className="font-display text-lg font-extrabold text-ink">
+                  {recycleKg} {isHi ? "किग्रा" : "kg"}
+                </p>
               </div>
               <div className="rounded-xl border border-grass/50 bg-grass/15 px-3.5 py-2.5">
                 <p className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-ink">
                   <Leaf className="h-3 w-3 text-teal" aria-hidden="true" />
-                  <span>{stats.outcomeUnit}</span>
+                  <span>{isHi ? stats.outcomeUnitHi : stats.outcomeUnit}</span>
                 </p>
                 <p className="font-display text-lg font-extrabold text-ink">
-                  ~{estimatedYield} units · {co2Saved} kg CO₂e
+                  ~{estimatedYield} {isHi ? "इकाइयाँ" : "units"} · {co2Saved}{" "}
+                  {isHi ? "किग्रा CO₂e" : "kg CO₂e"}
                 </p>
               </div>
             </div>
           </div>
 
           <p className="mt-5 rounded-xl bg-surface/80 px-4 py-3 text-xs font-bold text-ink">
-            Outcome: <span className="font-medium text-muted">{activeFork.destinationNote}</span>
+            {isHi ? "परिणाम:" : "Outcome:"}{" "}
+            <span className="font-medium text-muted">{activeFork.destinationNote}</span>
           </p>
         </div>
       </div>

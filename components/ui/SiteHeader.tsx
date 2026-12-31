@@ -1,13 +1,15 @@
 "use client";
 
 import { ArrowUpRight, ChevronDown, Menu, Truck, X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { Link, usePathname } from "@/lib/i18n/routing";
 
 export function SiteHeader() {
+  const locale = useLocale();
+  const isHi = locale === "hi";
   const t = useTranslations("nav");
   const siteT = useTranslations("site");
   const pathname = usePathname();
@@ -97,7 +99,7 @@ export function SiteHeader() {
               {siteT("brandName")}
             </span>
             <span className="hidden rounded-full border border-pink/25 bg-pink/10 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-pink transition-colors duration-200 group-hover:border-pink/45 group-hover:bg-pink/20 xl:inline-flex">
-              Nagpur
+              {isHi ? "नागपुर" : "Nagpur"}
             </span>
           </span>
         </Link>

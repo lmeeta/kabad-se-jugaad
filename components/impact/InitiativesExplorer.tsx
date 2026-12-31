@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import Image from "next/image";
+import { useLocale } from "next-intl";
 import { useState } from "react";
 
 import type { InitiativeSummary } from "@/lib/content/initiatives";
@@ -61,7 +62,18 @@ export function InitiativesExplorer({
   items: readonly InitiativeSummary[];
   readMoreLabel: string;
 }) {
+  const locale = useLocale();
+  const isHi = locale === "hi";
   const [filter, setFilter] = useState<FilterTab>("all");
+
+  const tabs: { key: FilterTab; label: string }[] = isHi
+    ? [
+        { key: "all", label: "सभी कार्यक्रम" },
+        { key: "active", label: "अभी सक्रिय" },
+        { key: "mobility_health", label: "मोबिलिटी और मेडिकल" },
+        { key: "seasonal", label: "मौसमी व गड़चिरोली" },
+      ]
+    : FILTER_TABS;
 
   const filtered = items.filter((item) => {
     if (filter === "all") return true;
@@ -77,20 +89,22 @@ export function InitiativesExplorer({
             id="programmes-explorer-heading"
             className="font-display text-2xl font-extrabold text-ink sm:text-3xl"
           >
-            All Foundation Programmes
+            {isHi ? "फाउंडेशन के सभी कार्यक्रम" : "All Foundation Programmes"}
           </h2>
           <p className="mt-1 text-sm text-muted sm:text-base">
-            Filter programmes by focus area to see what each drive collects and who it reaches.
+            {isHi
+              ? "हर अभियान क्या एकत्र करता है और किन तक पहुँचता है — जानने के लिए फ़िल्टर चुनें।"
+              : "Filter programmes by focus area to see what each drive collects and who it reaches."}
           </p>
         </div>
 
         {/* Filter Pill Bar */}
         <div
           role="tablist"
-          aria-label="Filter initiatives by focus"
+          aria-label={isHi ? "श्रेणी के अनुसार पहल फ़िल्टर करें" : "Filter initiatives by focus"}
           className="flex flex-wrap gap-2"
         >
-          {FILTER_TABS.map((tab) => {
+          {tabs.map((tab) => {
             const isSelected = filter === tab.key;
             return (
               <button
@@ -175,7 +189,7 @@ export function InitiativesExplorer({
 
                 <div className="mt-5 rounded-2xl border border-line/70 bg-surface/80 p-3.5 backdrop-blur-sm">
                   <p className="text-[10px] font-extrabold uppercase tracking-wider text-teal">
-                    How to Support
+                    {isHi ? "सहयोग कैसे करें" : "How to Support"}
                   </p>
                   <p className="mt-0.5 text-xs font-medium leading-relaxed text-ink">
                     {item.howToHelp}

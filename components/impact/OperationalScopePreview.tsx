@@ -13,21 +13,23 @@ import {
   Users,
   Utensils,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 export function OperationalScopePreview() {
+  const locale = useLocale();
+  const isHi = locale === "hi";
   const t = useTranslations("dashboard.scopePreview");
   const destT = useTranslations("dashboard.destinations");
 
   const categories = [
-    { label: "Clothes & Blankets", icon: Shirt },
-    { label: "Books, Bags & Toys", icon: BookOpen },
-    { label: "Utensils & Kitchenware", icon: Utensils },
-    { label: "Furniture & Woodwork", icon: Armchair },
-    { label: "Plastic Household Goods", icon: Recycle },
-    { label: "Bicycles (Cycle Bank)", icon: Bike },
-    { label: "Small Appliances", icon: Cpu },
-    { label: "Household Essentials", icon: Package },
+    { label: isHi ? "कपड़े और कंबल" : "Clothes & Blankets", icon: Shirt },
+    { label: isHi ? "किताबें, बैग और खिलौने" : "Books, Bags & Toys", icon: BookOpen },
+    { label: isHi ? "बर्तन और रसोई सामान" : "Utensils & Kitchenware", icon: Utensils },
+    { label: isHi ? "फर्नीचर और लकड़ी सामान" : "Furniture & Woodwork", icon: Armchair },
+    { label: isHi ? "प्लास्टिक घरेलू सामान" : "Plastic Household Goods", icon: Recycle },
+    { label: isHi ? "साइकिलें (साइकिल बैंक)" : "Bicycles (Cycle Bank)", icon: Bike },
+    { label: isHi ? "छोटे विद्युत उपकरण" : "Small Appliances", icon: Cpu },
+    { label: isHi ? "आवश्यक घरेलू वस्तुएँ" : "Household Essentials", icon: Package },
   ];
 
   const channels = [

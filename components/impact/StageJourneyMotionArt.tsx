@@ -2,6 +2,7 @@
 
 import { Activity, Bike, PackageCheck, Scale, Sparkles, Truck, X } from "lucide-react";
 import Image from "next/image";
+import { useLocale } from "next-intl";
 import { type PointerEvent, useState } from "react";
 
 type StageJourneyMotionArtProps = {
@@ -113,6 +114,67 @@ const STAGE_HOTSPOTS: HotspotPin[][] = [
   ],
 ];
 
+const STAGE_CHIPS_HI = [
+  { label: "ऑनलाइन अनुरोध → पिकअप स्लॉट", icon: Truck },
+  { label: "डिजिटल वज़न काँटा → मोबाइल लेजर", icon: Scale },
+  { label: "मरम्मत, थैले सिलाई → छँटाई", icon: Bike },
+  { label: "टेम्पो डिलीवरी → परिवार व स्कूल", icon: PackageCheck },
+  { label: "कुल आंकड़े → सार्वजनिक पारदर्शिता", icon: Activity },
+] as const;
+
+const STAGE_HOTSPOTS_HI: HotspotPin[][] = [
+  [],
+  [
+    {
+      id: "digital-scale",
+      xPct: 44,
+      yPct: 76,
+      label: "डिजिटल वज़न काँटा",
+      detail: "गाड़ी में लोड करने से पहले मौके पर ही सटीक वज़न और वस्तु संख्या दर्ज की जाती है।",
+    },
+    {
+      id: "phone-ledger",
+      xPct: 50,
+      yPct: 43,
+      label: "त्वरित मोबाइल लेजर",
+      detail: "कागज़ी रजिस्टर की जगह मोबाइल ऐप पर सीधे सार्वजनिक इम्पैक्ट डेटा अपडेट होता है।",
+    },
+  ],
+  [
+    {
+      id: "wheel-bench",
+      xPct: 39,
+      yPct: 55,
+      label: "साइकिल बैंक मरम्मत",
+      detail: "स्थानीय मिस्त्री पहिये की तीलियाँ, चेन और ब्रेक दुरुस्त कर साइकिल सुरक्षित बनाते हैं।",
+    },
+    {
+      id: "tote-upcycle",
+      xPct: 73,
+      yPct: 70,
+      label: "कपड़े के थैले की सिलाई",
+      detail: "साफ़ पुराने सूती पर्दों और कपड़ों से मज़बूत कपड़े के थैले सिले जाते हैं।",
+    },
+  ],
+  [],
+  [
+    {
+      id: "diversion-charts",
+      xPct: 52,
+      yPct: 31,
+      label: "खुला सामग्री विवरण",
+      detail: "दान की गई हर श्रेणी से कचरा डंप में जाने से बचे वज़न को खुले तौर पर प्रकाशित किया जाता है।",
+    },
+    {
+      id: "wind-city",
+      xPct: 88,
+      yPct: 58,
+      label: "नागपुर हरित प्रभाव",
+      detail: "किसी भी दानकर्ता की व्यक्तिगत जानकारी उजागर किए बिना रीयल-टाइम कुल आंकड़े।",
+    },
+  ],
+];
+
 export function StageJourneyMotionArt({
   stageIndex,
   isActive,
@@ -122,10 +184,13 @@ export function StageJourneyMotionArt({
   staticSrc,
   imageAlt,
 }: StageJourneyMotionArtProps) {
-  const chip = STAGE_CHIPS[stageIndex] ?? STAGE_CHIPS[0];
+  const locale = useLocale();
+  const isHi = locale === "hi";
+  const chip = (isHi ? STAGE_CHIPS_HI[stageIndex] : STAGE_CHIPS[stageIndex]) ?? STAGE_CHIPS[0];
   const ChipIcon = chip.icon;
   const showGifOverlays = stageIndex !== 3;
-  const hotspots = showGifOverlays ? (STAGE_HOTSPOTS[stageIndex] ?? STAGE_HOTSPOTS[0]!) : [];
+  const sourceHotspots = isHi ? STAGE_HOTSPOTS_HI[stageIndex] : STAGE_HOTSPOTS[stageIndex];
+  const hotspots = showGifOverlays ? (sourceHotspots ?? []) : [];
   const [openPinId, setOpenPinId] = useState<string | null>(null);
   const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
 
@@ -373,7 +438,7 @@ export function StageJourneyMotionArt({
             {showGifOverlays ? (
               <div className="pointer-events-none absolute right-3 top-3 z-20 hidden items-center gap-1 rounded-full border border-ink/15 bg-card/85 px-2.5 py-1 text-[10px] font-bold text-muted shadow-sm backdrop-blur-md sm:flex">
                 <Sparkles className="h-2.5 w-2.5 text-gold" aria-hidden="true" />
-                <span>Click glowing pins</span>
+                <span>{isHi ? "चमकते पिन पर क्लिक करें" : "Click glowing pins"}</span>
               </div>
             ) : null}
 
@@ -429,7 +494,7 @@ export function StageJourneyMotionArt({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="text-[10px] font-extrabold uppercase tracking-wider text-pink">
-                        Inside This Scene
+                        {isHi ? "इस दृश्य के अंदर" : "Inside This Scene"}
                       </p>
                       <p className="font-display text-sm font-extrabold text-ink">
                         {openPin.label}
@@ -463,7 +528,7 @@ export function StageJourneyMotionArt({
             }`}
           >
             <Sparkles className="h-2.5 w-2.5 text-gold" aria-hidden="true" />
-            <span>{isActive ? "Active" : "Scroll"}</span>
+            <span>{isActive ? (isHi ? "सक्रिय" : "Active") : isHi ? "स्क्रॉल" : "Scroll"}</span>
           </span>
         </div>
       </div>

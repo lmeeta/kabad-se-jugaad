@@ -114,6 +114,91 @@ export const INITIATIVES: readonly InitiativeSummary[] = [
   },
 ];
 
+const INITIATIVES_HI: readonly InitiativeSummary[] = [
+  {
+    slug: "kabad-se-jugaad",
+    title: "कबाड़ से जुगाड़",
+    tag: "प्रमुख पहल",
+    categoryGroup: "flagship",
+    accent: "gold",
+    statusBadge: "साल भर सक्रिय",
+    bgImageSrc: "/images/initiatives/kabad-se-jugaad.jpg",
+    summary:
+      "अनुपयोगी लेकिन उपयोगी घरेलू सामान — कपड़े, बर्तन, फर्नीचर, किताबें, खिलौने, प्लास्टिक वस्तुएँ — एकत्र करता है, उन्हें सुधारता या अपसाइकल करता है और ज़रूरतमंद लोगों तक पहुँचाता है।",
+    highlights: [
+      "नागपुर भर में 4,500+ सहयोगी परिवार",
+      "कुल 350+ टन सामग्री एकत्रित (60+ टन/वर्ष)",
+      "एकल-उपयोग प्लास्टिक कम करने हेतु वर्कशॉप मरम्मत और महिला-नेतृत्व वाली कपड़े के थैले अपसाइक्लिंग",
+    ],
+    howToHelp: "घर से कपड़े, किताबें, बर्तन, फर्नीचर, खिलौने या स्वच्छ रीसाइकल सामग्री दान करें।",
+    beneficiaries: "आर्थिक रूप से कमजोर परिवार, जिला परिषद स्कूल और सहयोगी एनजीओ",
+    ctaLabel: "घरेलू पिकअप शेड्यूल करें",
+    ctaHref: "/pickup",
+    statusNote: "नागपुर भर में साल भर सक्रिय",
+  },
+  {
+    slug: "cycle-bank",
+    title: "साइकिल बैंक",
+    tag: "छात्र गतिशीलता",
+    categoryGroup: "mobility_health",
+    accent: "teal",
+    statusBadge: "सक्रिय · साइकिल दान खुला",
+    bgImageSrc: "/images/initiatives/cycle-bank.jpg",
+    summary:
+      "दान की गई साइकिलों की मरम्मत करता है ताकि आर्थिक रूप से कमजोर विद्यार्थी नियमित रूप से स्कूल और कॉलेज आ-जा सकें।",
+    highlights: [
+      "वितरण से पहले हर साइकिल की सर्विसिंग और सुरक्षा जाँच",
+      "नागपुर और आसपास के ब्लॉकों के स्कूली विद्यार्थियों को प्राथमिकता",
+    ],
+    howToHelp:
+      "छोटी पड़ चुकी या रखी हुई साइकिल दान करें — भले ही उसमें टायर या चेन की हल्की मरम्मत की ज़रूरत हो।",
+    beneficiaries: "लंबी दूरी तय करने वाले ग्रामीण व अर्ध-शहरी स्कूल और कॉलेज विद्यार्थी",
+    ctaLabel: "साइकिल दान करें",
+    ctaHref: "/pickup",
+    statusNote: "सक्रिय — साइकिल दान स्वीकार्य",
+  },
+  {
+    slug: "medical-bank",
+    title: "मेडिकल बैंक",
+    tag: "उपकरण सेवा (फ़ेज़ 3 ऑनलाइन)",
+    categoryGroup: "mobility_health",
+    accent: "pink",
+    statusBadge: "स्थापनाधीन · संपर्क खुला",
+    bgImageSrc: "/images/initiatives/medical-bank.jpg",
+    summary: "व्हीलचेयर, वॉकर और अस्पताल बेड जैसे गतिशीलता व घरेलू चिकित्सा उपकरणों के लिए एक सामुदायिक ऋण बैंक।",
+    highlights: [
+      "अमर स्वरूप फाउंडेशन द्वारा वर्तमान में स्थापित किया जा रहा है",
+      "ऑनलाइन उपकरण सूची और ट्रैकर फ़ेज़ 3 में शुरू होगा",
+    ],
+    howToHelp: "अच्छी स्थिति की व्हीलचेयर, वॉकर या अस्पताल बेड दान करें, अथवा तात्कालिक सहायता हेतु संपर्क करें।",
+    beneficiaries: "स्वास्थ्य लाभ ले रहे मरीज़, वरिष्ठ नागरिक और घरेलू देखभाल वाले परिवार",
+    ctaLabel: "उपकरण हेतु पूछताछ करें",
+    ctaHref: "/contact",
+    statusNote: "तैयारी जारी — तात्कालिक उपकरण आवश्यकता हेतु टीम से संपर्क करें",
+  },
+  {
+    slug: "seasonal-drives",
+    title: "मौसमी व विशेष outreach अभियान",
+    tag: "सामुदायिक अभियान",
+    categoryGroup: "seasonal",
+    accent: "grass",
+    statusBadge: "पूरे वर्ष आयोजित",
+    bgImageSrc: "/images/initiatives/seasonal-drives.jpg",
+    summary:
+      "दूरस्थ गड़चिरोली में 'खुशियों की दिवाली', सर्दियों में कंबल व स्वेटर वितरण, स्कूल यूनिफॉर्म व बैग, अग्नि-प्रभावित परिवार किट, पक्षी/पशु जलपात्र, वृक्षारोपण और रक्तदान शिविर।",
+    highlights: [
+      "गड़चिरोली के दूरस्थ गाँवों में 'खुशियों की दिवाली' अभियान",
+      "नागपुर भर में सर्दियों के कंबल और स्वेटर वितरण",
+      "प्रत्येक शैक्षणिक सत्र से पहले स्कूल यूनिफॉर्म, किताबें और बैग वितरण",
+    ],
+    howToHelp: "आगामी सप्ताहांत अभियानों में शामिल हों, मौसमी सामग्री दान करें या वितरण मार्गों में स्वयंसेवा करें।",
+    beneficiaries: "गड़चिरोली के दूरस्थ गाँव, रैन बसेरे, जिला परिषद छात्र व प्रभावित परिवार",
+    ctaLabel: "अभियानों हेतु स्वयंसेवक बनें",
+    ctaHref: "/volunteer",
+    statusNote: "पूरे वर्ष विभिन्न मौसमों में आयोजित",
+  },
+];
+
 export const SEASONAL_CALENDAR: readonly SeasonalCalendarItem[] = [
   {
     season: "Summer Care",
@@ -149,7 +234,46 @@ export const SEASONAL_CALENDAR: readonly SeasonalCalendarItem[] = [
   },
 ];
 
+const SEASONAL_CALENDAR_HI: readonly SeasonalCalendarItem[] = [
+  {
+    season: "ग्रीष्म देखभाल",
+    months: "मार्च – मई",
+    title: "पक्षी/पशु जलपात्र और वृक्षारोपण",
+    detail: "नागपुर के मोहल्लों में मिट्टी के पानी के सकोरे बाँटना और मानसून से पहले पौधारोपण की तैयारी।",
+    accent: "gold",
+  },
+  {
+    season: "स्कूल सत्र आरंभ",
+    months: "जून – अगस्त",
+    title: "स्कूल यूनिफॉर्म, बैग और पुस्तक किट",
+    detail: "शैक्षणिक सत्र से पहले दान की गई पाठ्यपुस्तकें, कॉपियाँ, बैग और मरम्मत की गई साइकिलों के किट बनाना।",
+    accent: "teal",
+  },
+  {
+    season: "त्योहार राहत",
+    months: "सितंबर – नवंबर",
+    title: "खुशियों की दिवाली (गड़चिरोली)",
+    detail: "गड़चिरोली के दूरस्थ गाँवों तक छँटे हुए कपड़े, त्योहार सामग्री, खिलौने और आवश्यक संसाधन पहुँचाना।",
+    accent: "pink",
+  },
+  {
+    season: "शीतकालीन राहत",
+    months: "दिसंबर – फरवरी",
+    title: "कंबल, स्वेटर और आपातकालीन किट",
+    detail: "नागपुर भर में गर्म कंबल अभियान तथा अग्नि-प्रभावित परिवारों के लिए त्वरित घरेलू राहत किट वितरण।",
+    accent: "grass",
+  },
+];
+
+export function getInitiatives(locale: string): readonly InitiativeSummary[] {
+  return locale === "hi" ? INITIATIVES_HI : INITIATIVES;
+}
+
+export function getSeasonalCalendar(locale: string): readonly SeasonalCalendarItem[] {
+  return locale === "hi" ? SEASONAL_CALENDAR_HI : SEASONAL_CALENDAR;
+}
+
 /** Finds a single initiative summary by slug. */
-export function getInitiativeBySlug(slug: string): InitiativeSummary | undefined {
-  return INITIATIVES.find((item) => item.slug === slug);
+export function getInitiativeBySlug(slug: string, locale = "en"): InitiativeSummary | undefined {
+  return getInitiatives(locale).find((item) => item.slug === slug);
 }

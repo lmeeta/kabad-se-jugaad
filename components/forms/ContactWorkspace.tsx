@@ -11,6 +11,7 @@ import {
   Phone,
   ShieldCheck,
 } from "lucide-react";
+import { useLocale } from "next-intl";
 import { useState } from "react";
 
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -43,6 +44,25 @@ const FAQ_ITEMS = [
   },
 ] as const;
 
+const FAQ_ITEMS_HI = [
+  {
+    q: "क्या नागपुर में डोरस्टेप पिकअप के लिए कोई शुल्क लगता है?",
+    a: "नहीं। अमर स्वरूप फाउंडेशन द्वारा नागपुर के सभी क्षेत्रों में घरेलू पिकअप 100% स्वैच्छिक और पूरी तरह निःशुल्क है।",
+  },
+  {
+    q: "हमारा कॉलेज, सोसायटी या कॉर्पोरेट टीम संग्रह अभियान कैसे आयोजित कर सकती है?",
+    a: "त्वरित विषय में 'कॉर्पोरेट / कॉलेज संग्रह अभियान' चुनें और अपनी संभावित तारीख व परिसर का विवरण भेजें। हमारी टीम टेम्पो संग्रह और वज़न लॉगिंग में मदद करती है।",
+  },
+  {
+    q: "क्या जिला परिषद स्कूल या एनजीओ सुधारी गई साइकिलें या छात्र किट माँग सकते हैं?",
+    a: "जी हाँ। 'स्कूल / एनजीओ सामान अनुरोध' विषय के साथ स्कूल का स्थान, छात्रों की संख्या और आवश्यक सामग्री (साइकिल, किताबें, बैग या यूनिफॉर्म) लिखकर भेजें।",
+  },
+  {
+    q: "मेडिकल बैंक उपकरण सहायता अभी कैसे काम करती है?",
+    a: "जब तक ऑनलाइन मेडिकल बैंक सूची फ़ेज़ 3 में शुरू होती है, व्हीलचेयर, वॉकर और बेड के लिए तात्कालिक अनुरोध सीधे फोन या इस फॉर्म से समन्वित किए जाते हैं।",
+  },
+] as const;
+
 export function ContactWorkspace({
   directTitle,
   emailLabel,
@@ -51,8 +71,11 @@ export function ContactWorkspace({
   locationValue,
   whatsappChannel,
 }: ContactWorkspaceProps) {
+  const locale = useLocale();
+  const isHi = locale === "hi";
   const [copiedField, setCopiedField] = useState<"email" | "phone" | null>(null);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const faqList = isHi ? FAQ_ITEMS_HI : FAQ_ITEMS;
 
   const copyValue = async (field: "email" | "phone", value: string) => {
     try {
@@ -77,7 +100,9 @@ export function ContactWorkspace({
           <div className="glass-surface rounded-[2rem] border border-t-4 border-t-gold p-6 text-ink sm:p-8">
             <h2 className="font-display text-2xl font-extrabold text-ink">{directTitle}</h2>
             <p className="mt-1 text-xs font-medium text-muted">
-              Reach Amar Swarup Foundation directly by phone, email, or WhatsApp.
+              {isHi
+                ? "फोन, ईमेल या व्हाट्सएप के ज़रिए सीधे अमर स्वरूप फाउंडेशन से संपर्क करें।"
+                : "Reach Amar Swarup Foundation directly by phone, email, or WhatsApp."}
             </p>
 
             <div className="mt-5 space-y-4">
@@ -108,12 +133,12 @@ export function ContactWorkspace({
                   {copiedField === "email" ? (
                     <>
                       <Check className="h-3 w-3 text-grass" aria-hidden="true" />
-                      <span>Copied</span>
+                      <span>{isHi ? "कॉपी हुआ" : "Copied"}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="h-3 w-3" aria-hidden="true" />
-                      <span>Copy</span>
+                      <span>{isHi ? "कॉपी" : "Copy"}</span>
                     </>
                   )}
                 </button>
@@ -146,12 +171,12 @@ export function ContactWorkspace({
                   {copiedField === "phone" ? (
                     <>
                       <Check className="h-3 w-3 text-grass" aria-hidden="true" />
-                      <span>Copied</span>
+                      <span>{isHi ? "कॉपी हुआ" : "Copied"}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="h-3 w-3" aria-hidden="true" />
-                      <span>Copy</span>
+                      <span>{isHi ? "कॉपी" : "Copy"}</span>
                     </>
                   )}
                 </button>
@@ -168,7 +193,9 @@ export function ContactWorkspace({
                   </p>
                   <p className="text-sm font-bold text-ink">{locationValue}</p>
                   <p className="mt-0.5 text-xs text-muted">
-                    Serving Nagpur city wards &amp; rural outreach in Gadchiroli
+                    {isHi
+                      ? "नागपुर शहर के सभी वार्ड तथा गड़चिरोली ग्रामीण क्षेत्र"
+                      : "Serving Nagpur city wards & rural outreach in Gadchiroli"}
                   </p>
                 </div>
               </div>
@@ -182,7 +209,9 @@ export function ContactWorkspace({
                 className="motion-lift glass-btn-pink mt-5 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl px-4 text-sm font-extrabold"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Join WhatsApp Broadcast Channel</span>
+                <span>
+                  {isHi ? "व्हाट्सएप ब्रॉडकास्ट चैनल से जुड़ें" : "Join WhatsApp Broadcast Channel"}
+                </span>
               </a>
             ) : null}
           </div>
@@ -192,27 +221,31 @@ export function ContactWorkspace({
             <div className="flex items-center gap-2.5">
               <Clock className="h-5 w-5 text-teal" aria-hidden="true" />
               <h3 className="font-display text-lg font-extrabold text-ink">
-                Collection &amp; Coordination Hours
+                {isHi ? "संग्रह और समन्वय समय" : "Collection & Coordination Hours"}
               </h3>
             </div>
             <ul className="mt-3 space-y-2 text-xs font-medium text-muted">
               <li className="flex items-center justify-between border-b border-line/60 pb-2">
-                <span>Weekday Pickup Windows</span>
+                <span>{isHi ? "साप्ताहिक पिकअप समय" : "Weekday Pickup Windows"}</span>
                 <strong className="text-ink">9:00 AM – 7:00 PM</strong>
               </li>
               <li className="flex items-center justify-between border-b border-line/60 pb-2">
-                <span>Weekend Society Drives</span>
-                <strong className="text-ink">Sat &amp; Sun Slots</strong>
+                <span>{isHi ? "सप्ताहांत सोसायटी अभियान" : "Weekend Society Drives"}</span>
+                <strong className="text-ink">{isHi ? "शनि व रवि स्लॉट" : "Sat & Sun Slots"}</strong>
               </li>
               <li className="flex items-center justify-between">
-                <span>Doorstep Service Fee</span>
-                <strong className="text-grass">100% Free</strong>
+                <span>{isHi ? "डोरस्टेप सेवा शुल्क" : "Doorstep Service Fee"}</span>
+                <strong className="text-grass">{isHi ? "100% निःशुल्क" : "100% Free"}</strong>
               </li>
             </ul>
 
             <div className="mt-4 flex items-center gap-2.5 rounded-2xl bg-surface/80 px-4 py-3 text-xs font-bold text-ink">
               <ShieldCheck className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
-              <span>Public Trust Reg. F-0037667(NGP) · Mumbai Public Trusts Act, 1950</span>
+              <span>
+                {isHi
+                  ? "पब्लिक ट्रस्ट पंजीयन F-0037667(NGP) · मुंबई पब्लिक ट्रस्ट्स एक्ट, 1950"
+                  : "Public Trust Reg. F-0037667(NGP) · Mumbai Public Trusts Act, 1950"}
+              </span>
             </div>
           </div>
         </aside>
@@ -224,17 +257,19 @@ export function ContactWorkspace({
         className="glass-surface rounded-[2rem] border p-6 sm:p-9"
       >
         <div className="max-w-2xl">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-pink">Quick Answers</p>
+          <p className="text-xs font-extrabold uppercase tracking-wider text-pink">
+            {isHi ? "त्वरित उत्तर" : "Quick Answers"}
+          </p>
           <h2
             id="contact-faq-heading"
             className="mt-1 font-display text-2xl font-extrabold text-ink sm:text-3xl"
           >
-            Frequently Asked Before Reaching Out
+            {isHi ? "संपर्क करने से पहले अक्सर पूछे जाने वाले प्रश्न" : "Frequently Asked Before Reaching Out"}
           </h2>
         </div>
 
         <div className="mt-6 grid gap-3 md:grid-cols-2">
-          {FAQ_ITEMS.map((item, idx) => {
+          {faqList.map((item, idx) => {
             const isOpen = openFaqIdx === idx;
             return (
               <div

@@ -101,7 +101,7 @@ export function SiteFooter() {
               </p>
               <p className="flex items-center gap-3">
                 <MapPin className="h-5 w-5 shrink-0 text-blush" aria-hidden="true" />
-                <span>Nagpur, Maharashtra</span>
+                <span>{locale === "hi" ? "नागपुर, महाराष्ट्र" : "Nagpur, Maharashtra"}</span>
               </p>
             </div>
 
@@ -168,7 +168,9 @@ export function SiteFooter() {
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs font-bold text-[#F5E7CE]">Foundation Operations</p>
+                  <p className="text-xs font-bold text-[#F5E7CE]">
+                    {locale === "hi" ? "फाउंडेशन संचालन" : "Foundation Operations"}
+                  </p>
                   <p className="text-base font-extrabold text-[#FFFDF7] transition-colors group-hover:text-gold">
                     {t("admin")}
                   </p>

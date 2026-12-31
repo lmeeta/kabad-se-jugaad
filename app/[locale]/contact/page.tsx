@@ -5,6 +5,7 @@ import { PageHero } from "@/components/ui/PageHero";
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const isHi = locale === "hi";
   const t = await getTranslations({ locale, namespace: "contact" });
   const navT = await getTranslations({ locale, namespace: "nav" });
   const whatsappChannel = process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL;
@@ -12,7 +13,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   return (
     <div className="space-y-10 pb-12">
       <PageHero
-        eyebrow="Reach the Foundation Team · Nagpur"
+        eyebrow={isHi ? "फाउंडेशन टीम से संपर्क · नागपुर" : "Reach the Foundation Team · Nagpur"}
         title={t("title")}
         subtitle={t("subtitle")}
         homeLabel={navT("home")}

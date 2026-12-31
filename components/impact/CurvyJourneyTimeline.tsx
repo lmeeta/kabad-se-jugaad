@@ -14,7 +14,7 @@ import {
   Truck,
   Wrench,
 } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { StageJourneyMotionArt } from "@/components/impact/StageJourneyMotionArt";
@@ -91,6 +91,61 @@ const ITEM_PASSPORTS: ItemPassport[] = [
       "Cord tested safe; worn heating unit routed to verified e-recycler",
       "Working kettle placed in youth hostel pantry",
       "Zero toxic e-waste sent to Nagpur landfill",
+    ],
+  },
+];
+
+const ITEM_PASSPORTS_HI: ItemPassport[] = [
+  {
+    key: "cycle",
+    label: "पुरानी साइकिल",
+    origin: "धरमपेठ गेट",
+    icon: Bike,
+    stamps: [
+      "सुबह का स्लॉट · परिवार के गेट से पिकअप",
+      "करबसाइड ऐप पर 11.4 किग्रा दर्ज",
+      "तीली सीधी हुई, चेन और ब्रेक दुरुस्त",
+      "हिंगना जिला परिषद स्कूल के कक्षा 8 के छात्र को भेंट",
+      "सार्वजनिक लेजर पर 18.2 किग्रा CO₂e की बचत दर्ज",
+    ],
+  },
+  {
+    key: "clothes",
+    label: "4 किग्रा सूती कपड़े",
+    origin: "सीताबर्डी घर",
+    icon: Shirt,
+    stamps: [
+      "दरवाज़े पर रियूज़ेबल टोकरी में पैक",
+      "वार्ड अनुसार 4.2 किग्रा सूखे कपड़े दर्ज",
+      "अच्छे कपड़े छँटे; शेष सूती कपड़े से 6 थैले सिले",
+      "खुशियों की दिवाली व स्थानीय बाज़ार स्टॉल तक वितरण",
+      "कुल आंकड़ों में प्लास्टिक विकल्प वाले 6 थैले जुड़े",
+    ],
+  },
+  {
+    key: "books",
+    label: "किताबें और स्टील टिफिन",
+    origin: "लक्ष्मी नगर",
+    icon: BookOpen,
+    stamps: [
+      "बिना किसी प्लास्टिक थैली के स्वच्छ संग्रह",
+      "6.8 किग्रा स्टेशनरी और स्टील टिफिन दर्ज",
+      "किताबें कक्षावार अलग; स्टील डिब्बे सैनिटाइज़ किए",
+      "गड़चिरोली रीडिंग कॉर्नर अभियान में सौंपे गए",
+      "3 विद्यार्थियों को किट · पारदर्शी रूप से दर्ज",
+    ],
+  },
+  {
+    key: "appliance",
+    label: "केतली और टोस्टर",
+    origin: "प्रताप नगर",
+    icon: Cpu,
+    stamps: [
+      "साप्ताहिक वार्ड वैन राउंड में संग्रह",
+      "मोबाइल पर 3.1 किग्रा छोटे उपकरण स्कैन",
+      "तार सुरक्षित जाँचे गए; खराब हिस्से प्रमाणित ई-रीसायकलर को भेजे",
+      "चालू केतली युवा छात्रावास पेंट्री में पहुँचाई गई",
+      "नागपुर लैंडफिल में शून्य जहरीला ई-कचरा",
     ],
   },
 ];
@@ -199,7 +254,10 @@ function positionTravelerOnCurve(pathEl: SVGPathElement, travelerEl: SVGGElement
 }
 
 export function CurvyJourneyTimeline({ stations }: CurvyJourneyTimelineProps) {
+  const locale = useLocale();
+  const isHi = locale === "hi";
   const t = useTranslations("howItWorks");
+  const passports = isHi ? ITEM_PASSPORTS_HI : ITEM_PASSPORTS;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const roadTrackRef = useRef<HTMLOListElement | null>(null);
   const roadBasePathRef = useRef<SVGPathElement | null>(null);
@@ -215,8 +273,7 @@ export function CurvyJourneyTimeline({ stations }: CurvyJourneyTimelineProps) {
   const [autoTourRunning, setAutoTourRunning] = useState(false);
   const [selectedPassportKey, setSelectedPassportKey] = useState<PassportKey>("cycle");
 
-  const activePassport =
-    ITEM_PASSPORTS.find((p) => p.key === selectedPassportKey) ?? ITEM_PASSPORTS[0]!;
+  const activePassport = passports.find((p) => p.key === selectedPassportKey) ?? passports[0]!;
   const PassportIcon = activePassport.icon;
 
   const roadPath = useMemo(() => buildCurvyRoadPath(trackHeight), [trackHeight]);
@@ -367,10 +424,12 @@ export function CurvyJourneyTimeline({ stations }: CurvyJourneyTimelineProps) {
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/25 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-ink">
               <Sparkles className="h-3.5 w-3.5 text-pink" aria-hidden="true" />
-              <span>Follow an Item Passport</span>
+              <span>{isHi ? "वस्तु पासपोर्ट का अनुसरण करें" : "Follow an Item Passport"}</span>
             </span>
             <span className="text-xs font-medium text-muted">
-              Pick a donated item to trace its live stamps across all 5 stops
+              {isHi
+                ? "सभी 5 पड़ावों पर लाइव स्टैम्प देखने के लिए कोई दान की गई वस्तु चुनें"
+                : "Pick a donated item to trace its live stamps across all 5 stops"}
             </span>
           </div>
 
@@ -389,7 +448,15 @@ export function CurvyJourneyTimeline({ stations }: CurvyJourneyTimelineProps) {
               ) : (
                 <Play className="h-3.5 w-3.5" aria-hidden="true" />
               )}
-              <span>{autoTourRunning ? "Pause Tempo Tour" : "Auto-Drive Tempo"}</span>
+              <span>
+                {autoTourRunning
+                  ? isHi
+                    ? "टेम्पो टूर रोकें"
+                    : "Pause Tempo Tour"
+                  : isHi
+                    ? "ऑटो-ड्राइव टेम्पो"
+                    : "Auto-Drive Tempo"}
+              </span>
             </button>
 
             <button
@@ -402,7 +469,15 @@ export function CurvyJourneyTimeline({ stations }: CurvyJourneyTimelineProps) {
               ) : (
                 <Pause className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
               )}
-              <span>{gifsPaused ? "Play GIFs" : "Pause GIFs"}</span>
+              <span>
+                {gifsPaused
+                  ? isHi
+                    ? "एनीमेशन चलाएँ"
+                    : "Play GIFs"
+                  : isHi
+                    ? "एनीमेशन रोकें"
+                    : "Pause GIFs"}
+              </span>
             </button>
           </div>
         </div>
@@ -411,10 +486,10 @@ export function CurvyJourneyTimeline({ stations }: CurvyJourneyTimelineProps) {
           {/* Item Passport Pills */}
           <div
             role="tablist"
-            aria-label="Choose item passport to trace"
+            aria-label={isHi ? "अनुसरण करने हेतु पासपोर्ट चुनें" : "Choose item passport to trace"}
             className="flex flex-wrap gap-2"
           >
-            {ITEM_PASSPORTS.map((item) => {
+            {passports.map((item) => {
               const Icon = item.icon;
               const isChosen = item.key === activePassport.key;
               return (
@@ -639,7 +714,8 @@ export function CurvyJourneyTimeline({ stations }: CurvyJourneyTimelineProps) {
                   <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-teal">
                     <PassportIcon className="h-3.5 w-3.5 text-pink" aria-hidden="true" />
                     <span>
-                      Passport · {activePassport.label} ({activePassport.origin})
+                      {isHi ? "पासपोर्ट" : "Passport"} · {activePassport.label} (
+                      {activePassport.origin})
                     </span>
                   </div>
                   <p className="mt-1 text-xs font-bold text-ink">

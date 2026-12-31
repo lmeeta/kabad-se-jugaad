@@ -17,6 +17,17 @@ const FALLBACK_CATEGORIES = [
   { slug: "household_misc", label: "Other Household Essentials" },
 ];
 
+const FALLBACK_CATEGORIES_HI = [
+  { slug: "clothes", label: "कपड़े और कंबल" },
+  { slug: "books_toys", label: "किताबें, बैग और खिलौने" },
+  { slug: "utensils", label: "बर्तन और रसोई सामान" },
+  { slug: "furniture", label: "फर्नीचर और लकड़ी सामान" },
+  { slug: "plastic_goods", label: "प्लास्टिक घरेलू सामान" },
+  { slug: "cycles", label: "साइकिलें (साइकिल बैंक)" },
+  { slug: "electronics", label: "छोटे विद्युत उपकरण" },
+  { slug: "household_misc", label: "अन्य उपयोगी घरेलू सामान" },
+];
+
 export default async function PickupPage({
   params,
   searchParams,
@@ -25,6 +36,7 @@ export default async function PickupPage({
   searchParams: Promise<{ category?: string }>;
 }) {
   const { locale } = await params;
+  const isHi = locale === "hi";
   const resolved = await searchParams;
   const t = await getTranslations({ locale, namespace: "pickup" });
   const navT = await getTranslations({ locale, namespace: "nav" });
@@ -36,7 +48,9 @@ export default async function PickupPage({
           slug: cat.slug,
           label: getLocalizedCategoryName(cat, locale),
         }))
-      : FALLBACK_CATEGORIES;
+      : isHi
+        ? FALLBACK_CATEGORIES_HI
+        : FALLBACK_CATEGORIES;
 
   const initialCategory = categories.some((c) => c.slug === resolved.category)
     ? resolved.category
@@ -45,7 +59,7 @@ export default async function PickupPage({
   return (
     <div className="space-y-8 pb-8">
       <PageHero
-        eyebrow="Nagpur Doorstep Collection"
+        eyebrow={isHi ? "नागपुर डोरस्टेप संग्रह" : "Nagpur Doorstep Collection"}
         title={t("title")}
         subtitle={t("subtitle")}
         homeLabel={navT("home")}

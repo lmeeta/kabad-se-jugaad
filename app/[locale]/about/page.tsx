@@ -19,15 +19,8 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import { PageHero } from "@/components/ui/PageHero";
-import {
-  ABOUT_CORE_VALUES,
-  ABOUT_IMPACT_STATS,
-  ABOUT_MILESTONES,
-  ABOUT_MISSION_POINTS,
-  ABOUT_SUPPORTERS,
-  ABOUT_VISION_STATEMENT,
-} from "@/lib/content/about";
-import { INITIATIVES } from "@/lib/content/initiatives";
+import { getAboutContent } from "@/lib/content/about";
+import { getInitiatives } from "@/lib/content/initiatives";
 import { Link } from "@/lib/i18n/routing";
 
 const STAT_TONES = {
@@ -56,6 +49,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about" });
   const navT = await getTranslations({ locale, namespace: "nav" });
+  const content = getAboutContent(locale);
+  const initiatives = getInitiatives(locale);
 
   const detailRows = [
     { label: t("details.nameLabel"), value: t("details.nameValue") },
@@ -67,7 +62,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-y-12 pb-12 sm:space-y-16">
       <PageHero
-        eyebrow="Registered Public Trust · Nagpur"
+        eyebrow={content.eyebrow}
         title={t("title")}
         subtitle={t("subtitle")}
         homeLabel={navT("home")}
@@ -80,10 +75,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="reveal-section glass-card rounded-[2rem] border p-6 sm:p-10">
             <span className="glass-btn inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-pink">
               <Building2 className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-              <span>Our Origin &amp; Purpose</span>
+              <span>{content.originBadge}</span>
             </span>
             <h2 className="mt-4 font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl">
-              From COVID-19 neighbourhood relief to Nagpur&apos;s circular reuse movement
+              {content.originTitle}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
               {t("overviewBody")}
@@ -91,7 +86,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
             {/* Quick 4 Verified Impact Metric Tiles */}
             <div className="mt-7 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-              {ABOUT_IMPACT_STATS.map((stat) => (
+              {content.stats.map((stat) => (
                 <div
                   key={stat.label}
                   className={`card-interactive rounded-2xl border p-4 ${STAT_TONES[stat.accent]}`}
@@ -111,7 +106,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div className="overflow-hidden rounded-2xl border border-line/70 bg-[#FFF5D7]">
               <Image
                 src="/images/about-foundation.jpg"
-                alt="Amar Swarup Foundation volunteers and elders sorting folded blankets, school bags, and books in Nagpur courtyard"
+                alt={content.hubTitle}
                 width={1152}
                 height={864}
                 className="h-auto w-full object-cover"
@@ -120,27 +115,25 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-2">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-wider text-teal">
-                  Amar Swarup Foundation
+                  {content.hubTag}
                 </p>
-                <p className="font-display text-lg font-extrabold text-ink">
-                  Powered by Nagpur Citizens &amp; Volunteers
-                </p>
+                <p className="font-display text-lg font-extrabold text-ink">{content.hubTitle}</p>
               </div>
               <Link
                 href="/impact"
                 className="motion-lift glass-btn group inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-4 text-xs font-extrabold text-ink"
               >
-                <span>View Impact</span>
+                <span>{content.viewImpact}</span>
                 <ArrowRight className="arrow-slide h-3.5 w-3.5 text-pink" aria-hidden="true" />
               </Link>
             </div>
           </div>
         </section>
 
-        {/* 2. Vision & Mission Side-by-Side (TESN-inspired highlight cards) */}
+        {/* 2. Vision & Mission Side-by-Side */}
         <section aria-labelledby="vision-mission-heading" className="grid gap-6 lg:grid-cols-2">
           <h2 id="vision-mission-heading" className="sr-only">
-            Vision and Mission
+            {content.visionBadge} / {content.missionBadge}
           </h2>
 
           {/* Vision Statement Card */}
@@ -151,26 +144,25 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             />
             <span className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/15 px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-gold">
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Our Vision</span>
+              <span>{content.visionBadge}</span>
             </span>
             <blockquote className="relative z-10 mt-5 font-display text-2xl font-extrabold leading-snug text-card sm:text-3xl">
-              &ldquo;{ABOUT_VISION_STATEMENT}&rdquo;
+              &ldquo;{content.visionStatement}&rdquo;
             </blockquote>
             <p className="relative z-10 mt-5 text-sm leading-relaxed text-card/75">
-              Every cycle repaired for a student, every torn curtain stitched into a tote bag, and
-              every household item weighed transparently moves Nagpur closer to a dignified,
-              waste-free future.
+              {content.visionFoot}
             </p>
             <div className="relative z-10 mt-7 flex flex-wrap gap-2">
-              <span className="rounded-full border border-card/20 bg-card/10 px-3 py-1 text-xs font-bold text-gold">
-                Zero-Landfill Mindset
-              </span>
-              <span className="rounded-full border border-card/20 bg-card/10 px-3 py-1 text-xs font-bold text-card/90">
-                Student Mobility
-              </span>
-              <span className="rounded-full border border-card/20 bg-card/10 px-3 py-1 text-xs font-bold text-card/90">
-                Public Accountability
-              </span>
+              {content.visionPills.map((pill, idx) => (
+                <span
+                  key={pill}
+                  className={`rounded-full border border-card/20 bg-card/10 px-3 py-1 text-xs font-bold ${
+                    idx === 0 ? "text-gold" : "text-card/90"
+                  }`}
+                >
+                  {pill}
+                </span>
+              ))}
             </div>
           </div>
 
@@ -178,13 +170,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <div className="reveal-section reveal-stagger-1 card-interactive glass-surface rounded-[2rem] border p-7 sm:p-10">
             <span className="glass-btn inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-pink">
               <Target className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
-              <span>Our Mission</span>
+              <span>{content.missionBadge}</span>
             </span>
             <h3 className="mt-4 font-display text-2xl font-extrabold text-ink sm:text-3xl">
-              How we turn everyday clutter into measurable social good
+              {content.missionTitle}
             </h3>
             <ul className="mt-5 space-y-3">
-              {ABOUT_MISSION_POINTS.map((point) => (
+              {content.missionPoints.map((point) => (
                 <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-ink">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-grass" aria-hidden="true" />
                   <span>{point}</span>
@@ -200,19 +192,19 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div>
               <span className="glass-btn inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-teal">
                 <Compass className="h-3.5 w-3.5 text-pink" aria-hidden="true" />
-                <span>How We Work</span>
+                <span>{content.valuesBadge}</span>
               </span>
               <h2
                 id="core-values-heading"
                 className="mt-3 font-display text-3xl font-extrabold text-ink sm:text-4xl"
               >
-                Core Principles Guiding Every Pickup
+                {content.valuesTitle}
               </h2>
             </div>
           </div>
 
           <div className="grid gap-5 md:grid-cols-3">
-            {ABOUT_CORE_VALUES.map((pillar, idx) => {
+            {content.values.map((pillar, idx) => {
               const cfg = VALUE_TONES[pillar.accent];
               const Icon = cfg.icon;
               return (
@@ -246,26 +238,26 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div>
               <span className="glass-btn inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-pink">
                 <CalendarHeart className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                <span>Our Journey</span>
+                <span>{content.milestonesBadge}</span>
               </span>
               <h2
                 id="milestones-heading"
                 className="mt-3 font-display text-3xl font-extrabold text-ink"
               >
-                Milestones Across Nagpur &amp; Gadchiroli
+                {content.milestonesTitle}
               </h2>
             </div>
             <Link
               href="/how-it-works"
               className="motion-lift glass-btn group inline-flex min-h-[42px] items-center gap-2 rounded-xl border px-4 text-xs font-extrabold text-ink"
             >
-              <span>See Process Timeline</span>
+              <span>{content.processLink}</span>
               <ArrowRight className="arrow-slide h-3.5 w-3.5 text-pink" aria-hidden="true" />
             </Link>
           </div>
 
           <ol className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            {ABOUT_MILESTONES.map((item) => (
+            {content.milestones.map((item) => (
               <li
                 key={item.period}
                 className="card-interactive glass-card flex flex-col justify-between rounded-2xl border p-5"
@@ -295,26 +287,26 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <div>
               <span className="glass-btn inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-pink">
                 <Recycle className="h-3.5 w-3.5 text-grass" aria-hidden="true" />
-                <span>Programmes &amp; Impact Areas</span>
+                <span>{content.initiativesBadge}</span>
               </span>
               <h2
                 id="focus-areas-heading"
                 className="mt-3 font-display text-3xl font-extrabold text-ink sm:text-4xl"
               >
-                Initiatives Under Amar Swarup Foundation
+                {content.initiativesTitle}
               </h2>
             </div>
             <Link
               href="/initiatives"
               className="motion-lift glass-btn group inline-flex min-h-[42px] items-center gap-2 rounded-xl border px-4 text-xs font-extrabold text-ink"
             >
-              <span>Explore All Initiatives</span>
+              <span>{content.exploreAllInitiatives}</span>
               <ArrowRight className="arrow-slide h-3.5 w-3.5 text-pink" aria-hidden="true" />
             </Link>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2">
-            {INITIATIVES.map((init) => (
+            {initiatives.map((init) => (
               <Link
                 key={init.slug}
                 href={`/initiatives/${init.slug}`}
@@ -357,7 +349,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               {t("supportersBody")}
             </p>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {ABOUT_SUPPORTERS.map((supporter) => (
+              {content.supporters.map((supporter) => (
                 <div
                   key={supporter.name}
                   className="card-interactive glass-card rounded-2xl border p-4"
@@ -400,15 +392,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <section className="reveal-section glass-surface flex flex-wrap items-center justify-between gap-5 rounded-[2rem] border p-6 sm:p-9">
           <div className="max-w-xl">
             <p className="text-xs font-extrabold uppercase tracking-wider text-pink">
-              Get Involved in Nagpur
+              {content.ctaEyebrow}
             </p>
             <h2 className="mt-1 font-display text-2xl font-extrabold text-ink sm:text-3xl">
-              Join Amar Swarup Foundation&apos;s next collection or outreach drive
+              {content.ctaTitle}
             </h2>
-            <p className="mt-1.5 text-sm text-muted">
-              Schedule a free household pickup, partner for a corporate or college drive, or
-              volunteer with our workshop team.
-            </p>
+            <p className="mt-1.5 text-sm text-muted">{content.ctaBody}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
